@@ -24,7 +24,7 @@ export function Footer() {
       {/* Giant wordmark, cut in half by the page's bottom edge and fading out toward the top. */}
       <p
         aria-hidden
-        className="-mb-[0.36em] mt-14 select-none bg-[linear-gradient(to_top,var(--pink)_0%,var(--pink)_42%,rgb(143_217_168/.3)_75%,transparent_100%)] bg-clip-text text-[clamp(96px,36vw,640px)] font-extrabold leading-[0.78] tracking-[-0.06em] text-transparent"
+        className="pointer-events-none -mb-[0.36em] mt-14 select-none bg-[linear-gradient(to_top,var(--pink)_0%,var(--pink)_42%,rgb(143_217_168/.3)_75%,transparent_100%)] bg-clip-text text-[clamp(96px,36vw,640px)] font-extrabold leading-[0.78] tracking-[-0.06em] text-transparent"
       >
         nikxel
       </p>
