@@ -60,7 +60,9 @@ export default function Privacy() {
         <li><code>openid email profile</code>: to know which account is connected.</li>
       </ul>
       <p>
-        Google data goes directly between your computer and Google. Your Google token stays on your computer. We never
+        Google data goes directly between your computer and Google. Your Google token stays on your computer. When you
+        connect or your sign-in renews, the sign-in code or token passes once through our server, which adds
+        Nikxel&apos;s app credentials and hands Google&apos;s answer straight back without storing or logging it. We never
         store your email, calendar or tasks on our servers. If you join a team, only a Google sign-in token is sent to our
         server to confirm who you are.
       </p>
