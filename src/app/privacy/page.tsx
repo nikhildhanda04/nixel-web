@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <Legal tag="/* privacy */" title={<>Privacy <span className="bub">Policy</span></>} updated="30 November 2026">
+    <Legal tag="/* privacy */" title={<>Privacy Policy</>} updated="30 November 2026">
       <p>
         Nikxel is a desktop app for macOS and Windows that records and summarises your meetings, writes up your day and
         helps with WhatsApp, email, calendar and your ERP. This policy explains what data Nikxel handles, where it goes

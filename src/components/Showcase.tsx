@@ -7,7 +7,7 @@ import { Sprite, type Mood } from "./Sprite";
 /* ---------- the real apps, running sample data (built by demo/build.mjs) ---------- */
 
 /** A desktop-sized frame. Narrower than that, it's drawn at desktop size and scaled down to fit, like a screenshot you can still click. */
-function Frame({ src, title }: { src: string; title: string }) {
+export function Frame({ src, title }: { src: string; title: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
   useEffect(() => {

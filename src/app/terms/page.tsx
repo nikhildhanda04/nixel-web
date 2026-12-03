@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <Legal tag="/* terms */" title={<>Terms of <span className="bub">Service</span></>} updated="30 November 2026">
+    <Legal tag="/* terms */" title={<>Terms of Service</>} updated="30 November 2026">
       <p>
         These terms cover your use of the Nikxel desktop app, the nikxel.ai website and the Nikxel team server
         (together, &ldquo;Nikxel&rdquo;). By using Nikxel you agree to them. If you use Nikxel for an organization, you

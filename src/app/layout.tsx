@@ -1,28 +1,36 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans } from "next/font/google";
+import { Caveat, Figtree, Fraunces } from "next/font/google";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
-const body = DM_Sans({
-  variable: "--font-body",
+// Figtree: the free face nearest Sarvam's Matter (commercial, Displaay).
+const body = Figtree({
+  variable: "--nf-body",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const serif = Fraunces({
+  variable: "--nf-serif",
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
 });
 
 const hand = Caveat({
-  variable: "--font-hand",
+  variable: "--nf-hand",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Nikxel — your meetings and your day, done for you",
+  title: "Nikxel — the context layer for AI-first companies",
   description:
-    "Nikxel is a pixel buddy on your desktop that records your calls, writes the minutes, pushes them to the right project, runs your follow-ups, answers WhatsApp and writes up your day. On macOS and Windows, with your own AI agent.",
+    "Nikxel turns your company's meetings, WhatsApp, Gmail and ERP into shared context your teams can ask, act on and hand over. Local-first on macOS and Windows: nothing reaches your team until someone clicks Send.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${hand.variable}`}>
+    <html lang="en" className={`${body.variable} ${serif.variable} ${hand.variable}`}>
       <body className="min-h-full overflow-x-clip">
         {/* Turbulence filters that give pills, blobs and cards their hand-cut edges. */}
         <svg width="0" height="0" className="absolute" aria-hidden>
@@ -38,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+        <SmoothScroll />
         {children}
       </body>
     </html>

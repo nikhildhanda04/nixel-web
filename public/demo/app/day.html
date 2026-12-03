@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAABAoAMABAAAAAEAAABAAAAAAEZRQrAAAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yNTY8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MjU2PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CuYattQAAAxHSURBVHgB7VsLcBXVGd69e1953DwNEkiEBGEEptBotFYedqqjFRWISUAILx8ECol1rEKrdRQxqNhayzgVGa2AE3y0yshjpmIVTEOVmqAMbTRpYmQiD0Me5HVzX3tvv29zFzfJ3fuKtDDkzGz27Nlz/vN/3/nPf/5z9kYQhtMwA8MMDDMwzMDFy4D4fUBvamqKMRqN8RaLhXerx+OxiKJoNJvNEvIS+oi2Hx/kyS6XS/b5fB7knZDncDqdvbh3Z2Zm9g5V/6gUO378eGZCQsI1APhDKDDOYDCkAbANlwXPJtxV0JQfVR8aYD7klQskyMi7cXfi6vJ6vafx3ACCPu/s7Pzn6NGjmzTtwspGpNzJkycnJScnF5tMppkAmYKLnVApr//iM5XVpoHP2nfh5AfqqD4b0JiXBDIEXG1ut7uivb19S3p6ek04gllHFRayfkdHR1FsbOwamGEiKjtxEfT5lEiGBVOjw263b0xMTCwPR7mwCAD4hTabbT1GnKPN63xOtAipq6vrUZCwI5SiZC1oOnHixMT4+Pi1Fwh4YpGpK3Wm7kHB4WVIAlJSUlbAydHsz/eR12KVqTN11xYGygclgN6eDg8NOecvtOSk7sQQTPGgBGCp+xGYTIaA883hBcOkvvNSd2JQCwLdgxIAj5+DRmE5ykDCwyyjDkH1CFNOoGqiH0Ogd0qZbsfwpCJMKAu1zuXclzo6O8Xm5uZzRYJMDMSix4AuAdXV1TFoOAINz5X5m3t7e30LixaPXrW6NB396Cqpp3wY5V5iIBa9uroEZGRkxGM5saFhtARQdiBQRpRb/1VTI+YXFGZWVlbGNnzVYO7u7mbEGKg+iqNOXmIgFj0JVCZg4sYGTsQc8GXoQglmLSJ48sbEKOSr4My1tXXCi5s3J727e3dCZ0enAf0IkkESLGYL65hweXAFI10lKawQmxiIRU9lXQuQJMnqVyisjjQdSI2NX0s33nTzmJdffiUJWwN2bsDGRVj/ZJntllm3jtm2/bUke4/dgM0UY3jBlmCTqw9Xxxw+/JnU0tJCnUg8LxUsskoywaaFnp4elg9856/S76aQ6sfS74X6oCsEJvkDxP5vwYRYJxISzKtLSlO3btueOHXqVOe7O99uSktLMxSv/HnqW2/9OZEjjlFR+1fufCZBuPtSUpLlH197bc/8efM7p02/rtdqsdBKqYO7puYL02Pr1qUlJyZ5t2zZ3IwyWkuwJIJgH/YG8xAZHg1UUZcA7KpyEEu/AfwEHy4BBoyg+JOf3pDV3Nxi9HplYeLEK5yTJ012/OXttxPhkQPpoJTREphIBHZ1AonKyhrrmjBhgtNqtXq//voYpk+tpbW1zZCbe5Xjw7/tO9Y3NkF1IwEi9jJ3Yhf7mdLBgD+6PgCjoftugAzto1RfX2+CkkaDQRQkySR8+WWtBSNnobkHS34waCMpFwmpr2+gzzCTG0kyCFjTQYxZoE3yvdommFy+C4YlGEj1UCOYQxrc9wDzptLRJIJj24HtaSHpI9PdflDuELJpVpxvxBIw9Z+MAauEXcjpJNXV1iojFnarCCty5GfMmG6HDeiCikRkdMPzXQ+qx2aJ77nfPx/37G9/dwldRrjm+Z2o0Dm3xyOMy852FxYUdsEvRmaZOuKHQoABOy3DOzt3xl464lLPe/vej9+9Z08CgcM8dbqLvpgjbzWbfWVl679NTU2m3o7opX3XcigEmD755JD51w//ZgQ9NhO9/LkYeVVdGfO/qqo65uabbmpFGTvlMsh5HrU1DGWo5MsvH+dOSkryETi9/LkET9mwAhHTLLWgcP7oD/bvNzY0NkqnTp1SnTV4iDwNxQLkKVOmyJMmTnRUHz4cE2qZi1y1wS1IAvvZf+BAXOXBg3HIe69AnLF317tN/hijL5jo3xTNlGP6/qX+p6FYgA+CzUuWLD7D+fm/TKq1IcAxZIzKcAM8rSAqJYZCADG7FhUttC9ZvOgMo7dIE4mT5cHHDeEQyngA4a1v5Yri9kj71dYfCgFc98WWllZagiBG6Plxfi9kZmS4F9w5/ww+dWl1opn7AhGjViJBbHPv3fe0XXNNLhmMnH2/sGh9gMgd2b3FK0Z9/vkR6+nTp43+OajqGPTO0SOIkpLVrUuXLO786qtGc8XfK7H3ihHwmUu4/xf3tR49etS6a/eeeOwDlNBYFch2jAc49R5//NEWtTzIHU2UT2oBq0RtARylpqZvTPDCEYHnVOGWdu2aNaeXLl6EiE4wbH31lRO33Tari6Pa63AIra2t0mvbtx0vWb2qDTtJDwljIniT0ejb+PRTpzY9/1wLvRuLlZdR/omWAC595nvuXtbep0Po3gmCALOzs1x/fGHTiYcefKAL6yaRGVJTU33l27edfPqpsm+vnzHDjm20A8jiNpQ92fOPyorG0pLVLSSOBMQnJHjz77iDkSCBR73+qxpHOwXY3nXXsmWuDz7cH7d7z15bbN/JjypX2da6XG4ER0YlPkhNSfE89NCDLQX5eV02WwL7lbG9NeLwxHTjjTf0cNNTvHx5D64uIDUc+rRaslrMvqlTp1ix/VU+g9MvXJKa4sFUIfghjbyqaLQWwPZUwPDCpj+cmjF9mt3e26uMEF9wtJOTU+Qn1j3WPHnSJAeSMHnyJOddS5e4AZ7t6PXEtQ8/MmJB0aKMT6uqePpEUly4vK1tbfLSZXdlLIePwajb0ZNi7XSc8woLOzD9eLDwfycAOggyIkHxzdd3fLNieXEb9gDQ16c4snmF+R2lq1eZ7sY0wemvIHFbLIr01qrZejHf2UDA6RMHgvOZSUR90eVyiPZeuwHkwdYp0y3MnTunC36Byx6J+l5SMAvg8kKWVcX0OvTExcUJG5/Z0Hn11bm9ajwAk+a49cy+fXZ33ty53TNnzuj2yzsrB2udSGvxyt5+faBMlFEme7nCIgT28vu/V5h1y8+68Mw9QLijT7msOzjY8GuhSwCUCHXe5heh3Diqvvy8vE4CMhpNAv0CflDhTExMsL75xo6Tq1au7EAd7XotTRg/wTFq1CjP2Kyxiun7BXrxUVPOyhrrHD9uHI/DjK1trRKJwGcu9qNakL966FswLP2Y14qK4lBUGc35CxZm7Nv3fhzjguysLFdBQX7Hg798gNOD4rUjp5g6w9mRI0cOBGZoa2sTeTyGc0nLPfcWJ/31vfdslRUHGrOysjiauiOqxYB8yEPRYBbAUQm3I/brA0jDSy9uPpE3d04nCPDVNzSYyzY8lfanV7fieFwYeDbvwzcDXwDwlEUr8AG8+eOPPxH27N1rmzbtOnuE4CmHCbtor67P0CUASw4PHGiyulZC6QOSnJKSJCCwaX7j9fJv0tNHwnF7BJJw4KMKylG+EWja0CL0TNpcV1fnXVVSmk5/8qu1a/iDKF19NTK1Wfbp9mPRlp/N6wpE0NIbjLmzEgZnYDWi5/qZM+X1T6xrRqh7Ji421rtgYVHGMxufjcPUYgsSwWNi7uKoAy/muRQqS+I77+w0z8nLzzx27JgJAVHzlTk5JEvrQ/AYOhEDsejV1B3dqqqqWERku8D+GDSOxCFq+yJIY21dnVxSev/IgwcrYyaMH++edeusrpnTp9uzx2W7bfE2fMcXucxhY3XaUH34M+uuXbsTDnz0USx+7eV5cv365sKCPMQNYv8dk7YX/bwRFnjsyJEjs3Nzcxl2D0q6BGB9xlIkl8MR8QcGunNokMSABT4TAMqvbt2WWF6+I+nfNTUWLpfY/Qjw8vAdos/jkZUNFsvhF+Q5s2/vvO++0jbsGGkd0YCnJmZgOAQMRVhFtA74rJa6BLAGApIyKFjE7NkW0Wd4pmXxyLITOz0Lz/b+U19vbms/IzHQwZcT35jLLnMj9HVcdeVVjrS0SzglaHmROOKB2sUgkCqHs31k4Av1mXNON8F8+DlpoW6FyF4wMHJgSok5OTkeXCSVV9/I8EcMyuZOcYp0jNFOO61WsCwFg7asXz4oAfj56SGYaTtWtzi00vPW/QSG8UDABNcfYB/4MJqHXYVfpNuJIVgL3VWAjfjbW8zJCmT7zr2DSTr/3tHPVIT6/XBQAogJEdlLYJJhLOfkhZIk6kzdQykckgDE6l9g7X4GqwIJuBBIUH4qS52peygCgq4C2saI2S/eH0urRGB3d/H+XF4lgfeL9h8mtCRo8xfyv8xocQznhxkYZmCYgWEGLjYG/gsKTGld+f6m1wAAAABJRU5ErkJggg==">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day — 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,800;9..144,900&display=swap">
+<style>:root {
+  --bg: #f7f4ee; --surface: #fffdf8; --ink: #1f2140; --muted: #5d5f7a; --faint: #9496ad; --line: #e6e1ef;
+  --accent: #4b46b8; --lamp: #c9821c; --lamp-soft: #fdeccb; --indigo-soft: #e7e6fb; --sage: #e1f0e4; --rose: #fbe3e6;
+  --sky-a: #2b2a6b; --sky-b: #5a4a9c; --sky-ink: #f4f1ff; --sky-muted: #c9c3ee;
+  --serif: "Fraunces", Georgia, "Cambria", serif;
+  --sans: "DM Sans", "Segoe UI", -apple-system, "Helvetica Neue", sans-serif;
+  --mono: "DM Mono", "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1024; --surface: #171936; --ink: #e9e8f6; --muted: #a4a6c4; --faint: #6f7194; --line: #262955;
+  --accent: #a9a5ff; --lamp: #f2b85a; --lamp-soft: #3a2f1a; --indigo-soft: #23255a; --sage: #1c3326; --rose: #3d2230;
+  --sky-a: #1a1a46; --sky-b: #3a2f6e; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1024; --surface: #171936; --ink: #e9e8f6; --muted: #a4a6c4; --faint: #6f7194; --line: #262955;
+  --accent: #a9a5ff; --lamp: #f2b85a; --lamp-soft: #3a2f1a; --indigo-soft: #23255a; --sage: #1c3326; --rose: #3d2230;
+  --sky-a: #1a1a46; --sky-b: #3a2f6e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+main { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+p { margin: 0; }
+b, strong { font-weight: 650; }
+code { font-family: var(--mono); font-size: .86em; background: var(--indigo-soft); padding: 1px 5px; border-radius: 5px; }
+
+.sky { position: relative; overflow: hidden; display: grid; gap: 10px; padding: 34px 32px 32px; border-radius: 24px; color: var(--sky-ink);
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.5) 0 1px, transparent 1.5px) 0 0 / 90px 70px,
+              radial-gradient(circle at 70% 60%, rgba(255,255,255,.35) 0 1px, transparent 1.5px) 0 0 / 130px 110px,
+              linear-gradient(160deg, var(--sky-a), var(--sky-b)); }
+.moon { position: absolute; top: 26px; right: 30px; width: 46px; height: 46px; border-radius: 50%; box-shadow: -12px 4px 0 0 #f6d58c; transform: rotate(-20deg); }
+.eyebrow { display: flex; gap: 12px; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sky-muted); }
+.date { font: 600 clamp(30px, 6vw, 46px)/1.05 var(--serif); letter-spacing: -.01em; }
+h1 { margin: 8px 0 0; max-width: 34ch; font: 500 clamp(18px, 2.6vw, 21px)/1.45 var(--serif); color: var(--sky-ink); text-wrap: pretty; }
+.summary { display: grid; gap: 10px; padding: 22px 4px 0; color: var(--muted); font-size: 16.5px; max-width: 64ch; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 22px; }
+.tile { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.tile b { font: 500 24px/1.2 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+.tile span { color: var(--muted); font-size: 13.5px; }
+
+.sec { padding-top: 40px; display: grid; gap: 14px; }
+h2 { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 600 22px/1.2 var(--serif); }
+h2 .n { font: 500 12px/1 var(--mono); color: var(--lamp); background: var(--lamp-soft); border-radius: 99px; padding: 4px 8px; }
+h3 { margin: 8px 0 0; font-size: 16px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.line { position: relative; display: grid; gap: 16px; padding-left: 26px; }
+.line::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: linear-gradient(var(--lamp), var(--accent)); }
+.line > li { position: relative; }
+.line > li::before { content: ""; position: absolute; left: -26px; top: .42em; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--lamp); }
+
+.meets { display: grid; gap: 10px; }
+.meet { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 14px 16px; }
+.tm { flex: none; font: 500 13px/1 var(--mono); color: var(--accent); background: var(--indigo-soft); border-radius: 8px; padding: 6px 8px; margin-top: 1px; }
+.mb { min-width: 0; display: grid; gap: 6px; }
+.kids { display: grid; gap: 5px; margin-top: 6px; padding-left: 18px; list-style: disc; color: var(--muted); font-size: 15px; }
+.kids .kids { margin-top: 4px; font-size: 14px; list-style: circle; }
+.kids li::marker { color: var(--faint); }
+
+.chat { display: grid; gap: 8px; }
+.chat > li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.st { display: inline-block; font: 500 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; border-radius: 99px; padding: 4px 8px; margin-left: 4px; vertical-align: 2px; }
+.st.done { background: var(--sage); }
+.st.open { background: var(--lamp-soft); color: var(--lamp); }
+.st.unclear { background: var(--rose); }
+.todo label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+.todo input { flex: none; width: 17px; height: 17px; margin: 0; transform: translateY(3px); accent-color: var(--accent); cursor: pointer; }
+.todo input:checked + span { text-decoration: line-through; color: var(--faint); }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; padding-top: 40px; }
+.panel { padding: 18px 20px; background: var(--indigo-soft); border-radius: 18px; gap: 10px; }
+.panel h2 { font-size: 18px; }
+.plain { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.panel .plain { font-size: 15px; }
+pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 400 13px/1.6 var(--mono); white-space: pre-wrap; }
+pre code { background: none; padding: 0; }
+
+.x { text-decoration: line-through; opacity: .45 }
+.nx-send { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.nx-send[hidden] { display: none; }
+.nx-send p { flex: 1 1 240px; color: var(--muted); font-size: 14.5px; }
+.nx-send button { font: 600 14px/1 var(--sans); color: var(--bg); background: var(--accent); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.nx-stats { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.nx-send button:disabled { opacity: .6; cursor: default; }
+.nx-send .nx-prev { color: var(--accent); background: var(--indigo-soft); }
+.nx-pv { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); }
+.nx-pv::backdrop { background: rgba(12, 12, 32, .5); }
+.pv-head { position: sticky; top: 0; z-index: 1; display: grid; gap: 10px; padding: 18px 20px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.pv-head b { font: 600 18px/1.3 var(--serif); }
+.pv-head small { color: var(--muted); font-size: 13.5px; }
+.pv-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-tabs button, .pv-foot button { font: 600 13.5px/1 var(--sans); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.pv-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pv-body { padding: 16px 20px; }
+.pv-card { display: grid; gap: 10px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.pv-date { font: 500 12px/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.pv-hl { font: 500 18px/1.45 var(--serif); }
+.pv-hl { flex-wrap: nowrap; } .pv-hl span { flex: 1; min-width: 0; }
+.pv-bar { display: flex; gap: 2px; height: 10px; border-radius: 99px; overflow: hidden; }
+.pv-bar i { background: var(--pv); }
+.pv-legend { color: var(--muted); font-size: 13px; }
+.nx-pv h3 { margin: 12px 0 2px; font: 600 15px/1.3 var(--serif); }
+.pv-items > li { padding: 9px 0; border-top: 1px solid var(--line); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; cursor: pointer; }
+.pv-tick { flex: none; width: 17px; height: 17px; margin: 0; transform: translateY(3px); accent-color: var(--accent); cursor: pointer; }
+.pv-what { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.pv-min { font: 500 13px/1 var(--mono); color: var(--muted); }
+.pv-proj { flex: none; font: 500 12px/1 var(--sans); color: var(--muted); background: var(--line); border-radius: 99px; padding: 4px 9px; }
+.pv-chip { flex: none; font: 600 10.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--pv); border-radius: 6px; padding: 4px 7px; }
+.pv-items details { margin: 4px 0 0 27px; color: var(--muted); font-size: 14px; }
+.pv-items summary { cursor: pointer; }
+.pv-items details ul { display: grid; gap: 4px; margin-top: 4px; padding-left: 18px; list-style: disc; }
+.pv-gone .pv-what { text-decoration: line-through; color: var(--faint); }
+.pv-empty { color: var(--muted); }
+.pv-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--bg); border-top: 1px solid var(--line); }
+.pv-foot .pv-send { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.pv-coding { --pv: #4b46b8; } .pv-shipped { --pv: #2f8a57; } .pv-meeting { --pv: #c9821c; } .pv-research { --pv: #2b7fa8; } .pv-learning { --pv: #8a4fb8; }
+.pv-writing { --pv: #b8513f; } .pv-review { --pv: #5f7d2a; } .pv-planning { --pv: #a8457a; } .pv-comms { --pv: #2f9a96; } .pv-other { --pv: #7a7a92; }
+.nx-sent { font: 500 13px/1.3 var(--mono); color: var(--muted); }
+.nx-sent:empty { display: none; }
+
+.empty { margin-top: 40px; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--faint); font-size: 14px; }
+footer { margin-top: 28px; color: var(--faint); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky, .tiles, .sec, .pair { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .tiles { animation-delay: .06s; }
+  @keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
+}
+@media print {
+  body { background: #fff; } .sky { color: var(--ink); background: none; padding: 0; } .moon, footer, .nx-send { display: none; }
+  .eyebrow { color: var(--muted); } h1 { color: var(--ink); } .sec { break-inside: avoid; }
+}</style></head><body>
+<main>
+<header class="sky">
+<div class="moon" aria-hidden="true"></div>
+<p class="eyebrow"><span>Day in review</span></p>
+<p class="date">Day — 2026-12-01</p>
+<h1 data-id="headline">Onboarding shipped to staging, and the Acme pricing was agreed.</h1>
+</header>
+<div class="summary"><p>The new five-screen onboarding went to staging after the design sync; the video tour is cut for now. On the Acme call the free plan stayed and Pro moved to $12 from March.</p></div>
+
+<div class="nx-send" hidden><p>Cross out anything you don't want to share, then send.</p><label class="nx-stats" data-id="stats"><input type="checkbox" checked> Coding and computer time</label><button>Send to dashboard</button><button class="nx-prev">Preview what's shared</button><span class="nx-sent"></span></div>
+<section id="what-you-worked-on" class="sec">
+<h2>What you worked on <span class="n">4</span></h2>
+<ol class="line"><li data-id="006b308646ae">Shipped the new onboarding to staging (2h 10m)<ul class="kids"><li>Five screens, the video tour left out</li></ul></li><li data-id="bb3748673d00">Fixed the Windows click bug (45m)</li><li data-id="575c18c95252">Drafted the pricing page copy (1h 20m)</li><li data-id="b122c00b76f1">Dentist appointment (1h)</li></ol>
+</section>
+<section id="meetings" class="sec">
+<h2>Meetings <span class="n">2</span></h2>
+<div class="meets"><div class="meet" data-id="f643e0f3535f"><div class="mb"><p>Design sync (45m)</p><ul class="kids"><li>Onboarding ships Friday; Mei owns the copy</li></ul></div></div><div class="meet" data-id="da9780da68de"><div class="mb"><p>Pricing call with Acme (30m)</p><ul class="kids"><li>Pro goes to $12 from March; Ali wants the quote by Friday</li></ul></div></div></div>
+</section>
+<section id="erp-tasks" class="sec">
+<h2>ERP tasks <span class="n">2</span></h2>
+<ul class="plain"><li data-id="c4cf8cad226a">Write the release note — Doing</li><li data-id="e618eeef10bf">Send Acme the revised quote — To do</li></ul>
+</section>
+<div class="pair"><section id="browsing-reading" class="sec panel"><h2>Browsing &amp; reading</h2><ul class="plain"><li data-id="12c53509ec65">Stripe pricing docs</li><li data-id="d8b25e66f0e7">Two articles on onboarding drop-off</li></ul>
+</section></div>
+
+<script type="application/json" id="nx-day">{"headline":"Onboarding shipped to staging, and the Acme pricing was agreed.","items":[{"id":"006b308646ae","section":"what you worked on","project":"","type":"other","source":"","minutes":130,"what":"Shipped the new onboarding to staging","details":["Five screens, the video tour left out"]},{"minutes":45,"details":[],"id":"bb3748673d00","what":"Fixed the Windows click bug","source":"","project":"","section":"what you worked on","type":"other"},{"minutes":80,"section":"what you worked on","type":"other","details":[],"source":"","what":"Drafted the pricing page copy","project":"","id":"575c18c95252"},{"type":"other","section":"what you worked on","what":"Dentist appointment","id":"b122c00b76f1","minutes":60,"source":"","details":[],"project":""},{"source":"","id":"f643e0f3535f","section":"meetings","minutes":45,"details":["Onboarding ships Friday; Mei owns the copy"],"what":"Design sync","project":"","type":"meeting"},{"id":"da9780da68de","section":"meetings","source":"","type":"meeting","minutes":30,"what":"Pricing call with Acme","details":["Pro goes to $12 from March; Ali wants the quote by Friday"],"project":""},{"id":"c4cf8cad226a","what":"Write the release note — Doing","source":"","section":"erp tasks","type":"planning","minutes":0,"details":[],"project":"Onboarding"},{"what":"Send Acme the revised quote — To do","type":"planning","details":[],"project":"Pricing","minutes":0,"id":"e618eeef10bf","source":"","section":"erp tasks"},{"section":"browsing & reading","what":"Stripe pricing docs","type":"research","details":[],"project":"","id":"12c53509ec65","source":"","minutes":0},{"section":"browsing & reading","type":"research","minutes":0,"project":"","source":"","details":[],"id":"d8b25e66f0e7","what":"Two articles on onboarding drop-off"}]}</script>
+<dialog class="nx-pv" aria-label="Preview"><div class="pv-head"><b>How your day will look on the dashboard</b><small>Ticked items are sent; untick anything you don't want to share. You can also click items on the page to cross them out.</small><div class="pv-tabs"></div></div><div class="pv-body"></div><div class="pv-foot"><button type="button" class="pv-close">Keep editing</button><button type="button" class="pv-send">Send to dashboard</button></div></dialog>
+<script>(function () {
+  // Preview: the day as the dashboard will show it. Ticked = it goes; unticking
+  // crosses the item out on the page too, and the other way round.
+  var bar = document.querySelector(".nx-send"), dlg = document.querySelector(".nx-pv"), src = document.getElementById("nx-day");
+  if (!bar || !dlg || !src) return;
+  var day = JSON.parse(src.textContent), show = "going";
+  var T = { coding: "Coding", shipped: "Shipped", meeting: "Meeting", research: "Research", learning: "Learning", writing: "Writing", review: "Review", planning: "Planning", comms: "Comms", other: "Other" };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dur(m) { var h = Math.floor(m / 60); return h && m % 60 ? h + "h " + (m % 60) + "m" : h ? h + "h" : m + "m"; }
+  function type(t) { return T[t] ? t : "other"; }
+  function crossed() { var x = {}; document.querySelectorAll("main [data-id].x").forEach(function (el) { x[el.getAttribute("data-id")] = 1; }); return x; }
+  function tick(id, going) { return '<input type="checkbox" class="pv-tick" data-tick="' + esc(id) + '"' + (going ? " checked" : "") + ' aria-label="Send this">'; }
+  function item(i, going) {
+    var t = type(i.type);
+    return '<li><label class="pv-row">' + tick(i.id, going) + '<span class="pv-chip pv-' + t + '">' + T[t] + '</span>'
+      + (i.project ? '<span class="pv-proj">' + esc(i.project) + '</span>' : '')
+      + '<span class="pv-what">' + esc(i.what) + '</span>' + (i.minutes ? '<span class="pv-min">' + dur(i.minutes) + '</span>' : '') + '</label>'
+      + (i.details.length ? '<details><summary>' + i.details.length + ' more</summary><ul>' + i.details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join("") + '</ul></details>' : '')
+      + '</li>';
+  }
+  function groups(list, going) {
+    var order = [];
+    list.forEach(function (i) { if (order.indexOf(i.section) < 0) order.push(i.section); });
+    return order.map(function (s) {
+      return '<h3>' + esc(s.charAt(0).toUpperCase() + s.slice(1)) + '</h3><ul class="pv-items">'
+        + list.filter(function (i) { return i.section === s; }).map(function (i) { return item(i, going); }).join("") + '</ul>';
+    }).join("");
+  }
+  function render() {
+    var x = crossed(), going = day.items.filter(function (i) { return !x[i.id]; }), gone = day.items.filter(function (i) { return x[i.id]; });
+    var head = day.headline && !x.headline, mins = {}, total = 0, date = document.querySelector(".date");
+    going.forEach(function (i) { if (i.minutes) { var t = type(i.type); mins[t] = (mins[t] || 0) + i.minutes; total += i.minutes; } });
+    var nGoing = going.length + (head ? 1 : 0), nGone = gone.length + (day.headline && x.headline ? 1 : 0);
+    dlg.querySelector(".pv-tabs").innerHTML =
+      '<button type="button" data-v="going" aria-pressed="' + (show === "going") + '">Going · ' + nGoing + '</button>'
+      + '<button type="button" data-v="gone" aria-pressed="' + (show === "gone") + '">Not going · ' + nGone + '</button>';
+    var html;
+    if (show === "going") {
+      html = !nGoing ? '<p class="pv-empty">Nothing will be shared.</p>'
+        : '<div class="pv-card"><p class="pv-date">' + esc(date ? date.textContent : "") + '</p>'
+          + (head ? '<label class="pv-row pv-hl">' + tick("headline", true) + '<span>' + esc(day.headline) + '</span></label>' : '')
+          + (total ? '<div class="pv-bar" aria-hidden="true">' + Object.keys(mins).map(function (t) { return '<i class="pv-' + t + '" style="flex:' + mins[t] + '"></i>'; }).join("") + '</div>'
+            + '<p class="pv-legend">' + Object.keys(mins).map(function (t) { return dur(mins[t]) + " " + T[t].toLowerCase(); }).join(" · ") + '</p>' : '')
+          + groups(going, true) + '</div>';
+    } else {
+      html = !nGone ? '<p class="pv-empty">Nothing is unticked — everything goes.</p>'
+        : '<div class="pv-gone">' + (day.headline && x.headline ? '<h3>Summary</h3><label class="pv-row">' + tick("headline", false) + '<span class="pv-what">' + esc(day.headline) + '</span></label>' : '')
+          + groups(gone, false) + '</div>';
+    }
+    dlg.querySelector(".pv-body").innerHTML = html;
+  }
+  bar.querySelector(".nx-prev").onclick = function () { show = "going"; render(); dlg.showModal(); };
+  dlg.addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-tick"); if (!id) return;
+    document.querySelectorAll("main [data-id]").forEach(function (el) { if (el.getAttribute("data-id") === id) el.classList.toggle("x", !e.target.checked); });
+    render();
+  });
+  dlg.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v) { show = b.dataset.v; render(); }
+    else if (b.classList.contains("pv-close")) dlg.close();
+    else if (b.classList.contains("pv-send")) { dlg.close(); bar.querySelector("button").click(); bar.scrollIntoView({ block: "center" }); }
+  });
+})();</script>
+<footer>Written by Nikxel from today's activity on this computer. Nothing here left it.</footer>
+</main>
+<!--nikxel-share--><!--nxw:5--><p id="nx-local" style="margin:40px auto 24px;max-width:720px;padding:0 24px;text-align:center;font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#8a8a8e">🔒 Saved only on this computer. Nothing here leaves it unless you push or share it.</p><div id="nx-share"><button class="nx-btn nx-sharebtn" type="button">Share</button><div class="nx-pop" hidden>
+<button class="nx-copy" type="button">Copy file</button><div class="nx-or">or send on WhatsApp to</div>
+<input class="nx-q" placeholder="Search a chat or contact"><div class="nx-list"></div><div class="nx-msg"></div></div></div>
+<div id="nx-chat"><div class="nxc-log" hidden><div class="nxc-head"><button type="button" class="nxc-undo" title="Undo the last change">↺ Undo</button><button type="button" class="nxc-clear" title="Clear the chat">Clear</button></div><div class="nxc-msgs"></div></div><form class="nxc-form"><button type="button" class="nxc-mic" title="Speak" aria-label="Speak"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><input class="nxc-in" placeholder="Tell Nikxel what to change…" autocomplete="off"><button class="nxc-send" title="Send" aria-label="Send">↑</button></form></div>
+<style>
+#nx-share{position:fixed;right:20px;bottom:20px;z-index:99;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f}
+#nx-share .nx-btn{background:#1d1d1f;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#nx-chat{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(720px,calc(100vw - 32px));z-index:98;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#nx-chat .nxc-log{max-height:44vh;overflow:auto;margin-bottom:8px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 12px 44px rgba(0,0,0,.18)}
+#nx-chat .nxc-log[hidden]{display:none}
+#nx-chat .nxc-head{position:sticky;top:0;display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:inherit;border-bottom:1px solid rgba(0,0,0,.06)}
+#nx-chat .nxc-head button{border:0;background:none;color:#6e6e73;font:inherit;font-size:12px;cursor:pointer;padding:3px 8px;border-radius:7px}
+#nx-chat .nxc-head button:hover{background:rgba(0,0,0,.06);color:#1d1d1f}
+#nx-chat .nxc-msgs{display:flex;flex-direction:column;gap:8px;padding:12px}
+#nx-chat .nxc-msg{max-width:85%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;font-size:13.5px}
+#nx-chat .nxc-me{align-self:flex-end;background:#1d1d1f;color:#fff;border-bottom-right-radius:5px}
+#nx-chat .nxc-bot{align-self:flex-start;background:rgba(0,0,0,.06);color:#1d1d1f;border-bottom-left-radius:5px}
+#nx-chat .nxc-form{display:flex;align-items:center;gap:4px;padding:5px 5px 5px 8px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(0,0,0,.1);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.16)}
+#nx-chat .nxc-in{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:#1d1d1f;padding:9px 6px}
+#nx-chat .nxc-mic,#nx-chat .nxc-send{width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;flex:none;display:grid;place-items:center}
+#nx-chat .nxc-mic{background:transparent;color:#6e6e73}
+#nx-chat .nxc-mic:hover{background:rgba(0,0,0,.08)}
+#nx-chat .nxc-mic.rec{background:#ff3b30;color:#fff;animation:nxc-pulse 1.3s infinite}
+#nx-chat .nxc-send{background:#5e5ce6;color:#fff;font:17px/1 system-ui}
+#nx-chat .nxc-send:disabled{opacity:.5;cursor:default}
+@keyframes nxc-pulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5)}100%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}
+body.nx-has-chat{padding-bottom:104px}
+@media (prefers-color-scheme:dark){
+#nx-chat .nxc-log{background:rgba(28,28,32,.62);border-color:rgba(255,255,255,.1)}
+#nx-chat .nxc-head{border-bottom-color:rgba(255,255,255,.08)}
+#nx-chat .nxc-head button{color:#a0a0a8}
+#nx-chat .nxc-head button:hover{background:rgba(255,255,255,.1);color:#fff}
+#nx-chat .nxc-bot{background:rgba(255,255,255,.12);color:#f5f5f7}
+#nx-chat .nxc-form{background:rgba(36,36,40,.55);border-color:rgba(255,255,255,.14)}
+#nx-chat .nxc-in{color:#f5f5f7}
+#nx-chat .nxc-mic{color:#a0a0a8}
+#nx-chat .nxc-mic:hover{background:rgba(255,255,255,.1)}
+}
+@media print{#nx-chat{display:none}}
+#nx-share .nx-pop{position:absolute;right:0;bottom:52px;width:290px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.22)}
+#nx-share .nx-pop[hidden]{display:none}
+#nx-share .nx-copy{width:100%;padding:9px;border:1px solid #d2d2d7;border-radius:9px;background:#f5f5f7;font:inherit;cursor:pointer}
+#nx-share .nx-or{margin:12px 2px 6px;color:#6e6e73;font-size:12px}
+#nx-share .nx-q{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #d2d2d7;border-radius:9px;font:inherit}
+#nx-share .nx-list{max-height:230px;overflow:auto;margin-top:6px}
+#nx-share .nx-list button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;cursor:pointer}
+#nx-share .nx-list button:hover{background:#f0f0f3}
+#nx-share .nx-msg{margin-top:8px;font-size:12px;color:#6e6e73}
+#nx-share .nx-msg:empty{display:none}
+@media print{#nx-share{display:none}}
+#nx-name{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:10px 12px;border:1px solid rgba(94,92,230,.25);border-radius:14px;background:rgba(94,92,230,.06);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+#nx-name .nxn-l{font-weight:600;color:#5e5ce6}
+#nx-name .nxn-in{flex:1;min-width:180px;padding:8px 10px;border:1px solid #d2d2d7;border-radius:9px;font:inherit;background:#fff;color:#1d1d1f}
+#nx-name button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+#nx-name .nxn-ok{background:#1d1d1f;color:#fff}
+#nx-name button:disabled{opacity:.5;cursor:default}
+#nx-name .nxn-msg{width:100%;font-size:12px;color:#6e6e73}
+#nx-name .nxn-msg:empty{display:none}
+@media (prefers-color-scheme:dark){#nx-name .nxn-in{background:#1c1c1e;color:#f5f5f7;border-color:#3a3a3c}#nx-name .nxn-ok{background:#f5f5f7;color:#1d1d1f}}
+@media print{#nx-name{display:none}}
+li.task .nx-assign{margin-left:8px;vertical-align:middle;background:#1d1d1f;color:#fff;border:0;border-radius:999px;padding:3px 11px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;opacity:.85}
+li.task .nx-assign:hover{opacity:1}
+li.task .nx-assign:disabled{opacity:.6;cursor:default}
+li.task .nx-assign.done{background:#34c759;opacity:1}
+@media print{li.task .nx-assign{display:none}}
+</style>
+<script>(function(){
+  var T = "demo", P = "http://127.0.0.1:47120/";
+  var path = decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, "$1");
+  var root = document.getElementById("nx-share"), pop = root.querySelector(".nx-pop");
+  var q = root.querySelector(".nx-q"), list = root.querySelector(".nx-list"), msg = root.querySelector(".nx-msg");
+  function call(route, extra) {
+    var p = new URLSearchParams(extra || {}); p.set("t", T); p.set("path", path);
+    return fetch(P + route + "?" + p).then(function (r) { return r.json(); },
+      function () { return { error: "Open Nikxel to share." }; });
+  }
+  function say(t) { msg.textContent = t || ""; }
+  // A meeting page's task boxes are its .md's: a tick here is a tick in the Tasks tab, and the
+  // other way round. Ticks once kept only in this browser are written to the file, once.
+  var boxes = document.querySelectorAll('.task input[id^="task-"]');
+  if (boxes.length) {
+    var tkey = "nikxel:" + location.pathname, old = {};
+    try { old = JSON.parse(localStorage.getItem(tkey) || "{}"); } catch (e) {}
+    boxes.forEach(function (box) {
+      var sendTick = function () {
+        call("mtask", { i: box.id.slice(5), done: box.checked ? "1" : "0" }).then(function (r) {
+          if (r && r.error) { box.checked = !box.checked; box.title = r.error === "Open Nikxel to share." ? "Open Nikxel to tick tasks." : r.error; }
+        });
+      };
+      box.addEventListener("change", sendTick);
+      if (old[box.id] === true && !box.checked) { box.checked = true; sendTick(); }
+    });
+    try { localStorage.removeItem(tkey); } catch (e) {}
+  }
+  var timer, asked = 0;
+  function load() {
+    var n = ++asked; say("Looking…");
+    call("chats", { q: q.value.trim() }).then(function (r) {
+      if (n !== asked) return;
+      list.innerHTML = ""; say(r.error || (r.chats.length ? "" : "No chats found."));
+      (r.chats || []).forEach(function (name) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+        b.onclick = function () {
+          if (!confirm("Send this page to " + name + " on WhatsApp?")) return;
+          say("Sending to " + name + "…");
+          call("send", { to: name }).then(function (r) { say(r.error || "Sent to " + name + " ✓"); });
+        };
+        list.appendChild(b);
+      });
+    });
+  }
+  // After Edit, watch the file and reload when the chat window changes it.
+  // sessionStorage keeps the watch going across that reload.
+  var v = 0;
+  function watch() {
+    call("version").then(function (r) {
+      // No answer (Nikxel restarting): keep asking rather than give up.
+      if (r.v && v && r.v !== v) { location.reload(); return; }
+      if (r.v) v = r.v;
+      setTimeout(watch, 2000);
+    });
+  }
+  try { if (sessionStorage.getItem("nx-editing")) watch(); } catch (e) {}
+  // Inline "tell Nikxel what to change" bar (replaces the old Edit dialog).
+  // Talks to /edit over the same bridge; the chat log survives the reload that
+  // shows each applied change, via sessionStorage.
+  var chat = document.getElementById("nx-chat");
+  if (chat) {
+    document.body.classList.add("nx-has-chat");
+    var clog = chat.querySelector(".nxc-log"), cmsgs = chat.querySelector(".nxc-msgs"), cin = chat.querySelector(".nxc-in");
+    var csend = chat.querySelector(".nxc-send"), cmic = chat.querySelector(".nxc-mic");
+    var cundo = chat.querySelector(".nxc-undo"), cclear = chat.querySelector(".nxc-clear"), LK = "nx-chatlog";
+    var cbubble = function (role, text) {
+      var d = document.createElement("div"); d.className = "nxc-msg " + (role === "me" ? "nxc-me" : "nxc-bot");
+      d.textContent = text; cmsgs.appendChild(d); clog.hidden = false; clog.scrollTop = clog.scrollHeight; return d;
+    };
+    var cstore = function (role, text) { try { var a = JSON.parse(sessionStorage.getItem(LK) || "[]"); a.push([role, text]); sessionStorage.setItem(LK, JSON.stringify(a.slice(-20))); } catch (e) {} };
+    try { JSON.parse(sessionStorage.getItem(LK) || "[]").forEach(function (m) { cbubble(m[0], m[1]); }); } catch (e) {}
+    var cbusy = false, rec = false;
+    var csync = function () { csend.disabled = cbusy || !cin.value.trim(); cin.disabled = cbusy; cmic.disabled = cbusy; };
+    var creload = function () { setTimeout(function () { location.reload(); }, 600); };
+    var crun = function (text) {
+      cbubble("me", text); cstore("me", text);
+      var w = cbubble("bot", "…"); cbusy = true; csync();
+      call("edit", { text: text }).then(function (r) {
+        var note = (r && (r.note || r.error)) || "Something went wrong.";
+        w.textContent = note; cstore("bot", note); cbusy = false; csync();
+        if (r && r.note) creload();   // applied — reload to show it; the log survives in sessionStorage
+      });
+    };
+    chat.querySelector(".nxc-form").onsubmit = function (e) { e.preventDefault(); var t = cin.value.trim(); if (!t || cbusy) return; cin.value = ""; csync(); crun(t); };
+    cin.oninput = csync;
+    cundo.onclick = function () {
+      if (cbusy) return; cbusy = true; csync();
+      call("edit", { undo: "1" }).then(function (r) {
+        var note = (r && (r.note || r.error)) || "Nothing to undo."; cbubble("bot", note); cstore("bot", note);
+        cbusy = false; csync(); if (r && r.note && r.note.indexOf("Nothing") < 0) creload();
+      });
+    };
+    cclear.onclick = function () { cmsgs.innerHTML = ""; clog.hidden = true; try { sessionStorage.removeItem(LK); } catch (e) {} };
+    // Voice: recorded and transcribed on-device by Nikxel (no audio leaves the machine).
+    cmic.onclick = function () {
+      if (cbusy) return;
+      if (!rec) {
+        call("mic", { do: "start" }).then(function (r) {
+          if (r && r.ok) { rec = true; cmic.classList.add("rec"); cin.placeholder = "Listening… tap the mic to stop"; }
+          else cbubble("bot", (r && r.error) || "Couldn't use the microphone.");
+        });
+        return;
+      }
+      rec = false; cmic.classList.remove("rec"); cin.placeholder = "Tell Nikxel what to change…";
+      cbusy = true; csync();
+      call("mic", { do: "stop" }).then(function (r) {
+        cbusy = false; csync();
+        var heard = (r && r.text) || "";
+        if (heard) { cin.value = (cin.value ? cin.value + " " : "") + heard; cin.focus(); csync(); }
+      });
+    };
+    csync();
+    // On open: a quick hand-drawn arrow from the title down to the chat bar, so
+    // people notice they can edit. Draws in, holds, fades out (~2.5s total).
+    function cHint() {
+      if (window.__nxCoach) return;   // a tour step is showing on this page
+      try {
+        var titleEl = document.querySelector(".date") || document.querySelector("h1") || document.querySelector("main");
+        if (!titleEl) return;
+        var tr = titleEl.getBoundingClientRect(), cr = chat.getBoundingClientRect(), NS = "http://www.w3.org/2000/svg";
+        var sx = tr.left, sy = tr.bottom + 4, ex = cr.left + 26, ey = cr.top - 14;
+        var leftX = Math.max(8, Math.min(sx, ex) - 90);    // bow well out into the left gutter
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("width", innerWidth); svg.setAttribute("height", innerHeight);
+        svg.style.cssText = "position:fixed;inset:0;z-index:97;pointer-events:none";
+        svg.innerHTML = '<defs><marker id="nxc-ah" markerWidth="10" markerHeight="10" refX="6.5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5e5ce6"/></marker></defs>';
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", "M " + sx + " " + sy + " C " + leftX + " " + (sy + 50) + " " + leftX + " " + (ey - 70) + " " + ex + " " + ey);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", "#5e5ce6"); p.setAttribute("stroke-width", "3");
+        p.setAttribute("stroke-linecap", "round"); p.setAttribute("marker-end", "url(#nxc-ah)");
+        svg.appendChild(p); document.body.appendChild(svg);
+        var cap = document.createElement("div"); cap.textContent = "Edit anything here";
+        cap.style.cssText = "position:fixed;left:" + ex + "px;top:" + (ey - 46) + "px;z-index:97;pointer-events:none;background:#5e5ce6;color:#fff;font:600 12px/1 system-ui,-apple-system,sans-serif;padding:6px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(94,92,230,.45)";
+        document.body.appendChild(cap);
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, len = p.getTotalLength();
+        p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
+        if (!reduce) p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 850, fill: "forwards", easing: "ease-out" });
+        cap.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 400, delay: reduce ? 0 : 500, fill: "both", easing: "ease-out" });
+        setTimeout(function () {
+          [svg, cap].forEach(function (el) { var f = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }); f.onfinish = function () { el.remove(); }; });
+        }, 2500);
+      } catch (e) {}
+    }
+    setTimeout(cHint, 500);   // let layout and fonts settle first
+  }
+  document.querySelectorAll("input.nx-todo").forEach(function (b) {
+    b.disabled = false;
+    b.onchange = function () {
+      call("task", { i: b.getAttribute("data-i"), done: b.checked ? "1" : "0" }).then(function (r) {
+        if (r.error) { b.checked = !b.checked; alert(r.error); }
+      });
+    };
+  });
+  root.querySelector(".nx-sharebtn").onclick = function () {
+    pop.hidden = !pop.hidden; if (!pop.hidden) { q.focus(); load(); }
+  };
+  q.oninput = function () { clearTimeout(timer); timer = setTimeout(load, 500); };
+  root.querySelector(".nx-copy").onclick = function () {
+    call("copy").then(function (r) { say(r.error || "Copied. Paste it into any WhatsApp chat or group."); });
+  };
+  document.addEventListener("click", function (e) { if (!root.contains(e.target)) pop.hidden = true; });
+
+  // --- "Preview & share client summary": build the client-facing page from
+  // this meeting's Client Summary section and open it (it has its own Share).
+  var clientBtn = document.querySelector(".nx-client");
+  if (clientBtn) clientBtn.onclick = function () {
+    var old = clientBtn.textContent; clientBtn.disabled = true; clientBtn.textContent = "Preparing…";
+    call("client").then(function (r) {
+      clientBtn.disabled = false; clientBtn.textContent = old;
+      if (r && r.url) window.open(r.url, "_blank");
+      else alert((r && r.error) || "Couldn't build the client summary.");
+    });
+  };
+
+  // A named summary ("<name> <stamp>.html") shows its name on the tab, not the heading's date.
+  var named = /^(.+) \d{4}-\d\d-\d\d-\d{4,6}\.html$/.exec(path.split(/[\\/]/).pop());
+  if (named) document.title = named[1];
+
+  // --- A summary still named by its timestamp: Nikxel suggests a title on
+  // the page; the user saves it as is or edits it first.
+  var NK = "nx-named:" + path, kept = false;
+  try { kept = !!localStorage.getItem(NK); } catch (e) {}
+  if (/^\d{4}-\d\d-\d\d-\d{6}\.html$/.test(path.split(/[\\/]/).pop()) && !kept) {
+    var nb = document.createElement("div"); nb.id = "nx-name";
+    nb.innerHTML = '<span class="nxn-l">Name this file</span><input class="nxn-in" placeholder="Nikxel is thinking of a name…" disabled>'
+      + '<button type="button" class="nxn-ok" disabled>Save name</button><span class="nxn-msg"></span>';
+    var nmain = document.querySelector("main") || document.body; nmain.insertBefore(nb, nmain.firstChild);
+    var nin = nb.querySelector(".nxn-in"), nok = nb.querySelector(".nxn-ok"), nmsg = nb.querySelector(".nxn-msg");
+    call("name").then(function (r) {
+      nin.disabled = nok.disabled = false; nin.placeholder = "Type a name";
+      if (r.name) nin.value = r.name; else nmsg.textContent = r.error || "";
+    });
+    var nsave = function () {
+      var v = nin.value.trim(); if (!v) { nin.focus(); return; }
+      nok.disabled = true; nmsg.textContent = "Renaming…";
+      call("name", { to: v }).then(function (r) {
+        if (r.url) {
+          location.replace(r.url);
+          // Renamed on disk either way; if this page wasn't swapped for the new one, say so instead of hanging.
+          setTimeout(function () { nin.disabled = true; nok.remove(); nmsg.textContent = "Renamed to \u201c" + v + "\u201d. It shows under that name in Library."; }, 2000);
+          return;
+        }
+        nok.disabled = false; nmsg.textContent = r.error || "Couldn't rename.";
+      });
+    };
+    nok.onclick = nsave;
+    nin.onkeydown = function (e) { if (e.key === "Enter") nsave(); };
+  }
+
+  // --- "Push to dashboard": one click. Nikxel picks the project it thinks these minutes are
+  // from (already pushed: where they went); the dropdown changes it. See what's sent shows exactly
+  // what goes (the minutes minus the client summary).
+  var projBtn = document.querySelector(".nx-project");
+  if (projBtn) (function () {
+    var box = projBtn.parentNode, note = box.querySelector("p");
+    function el(tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
+    var hhmm = function (s) { var d = new Date(s * 1000); return d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + ", " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+    projBtn.textContent = "Push to dashboard"; projBtn.disabled = true;
+    if (note) note.textContent = "Finding the project…";
+    call("projects").then(function (r) {
+      if (!r || r.error) { if (note) note.textContent = (r && r.error) || "Couldn't reach Nikxel."; return; }
+      if (!r.paired) { if (note) note.textContent = "Connect Nikxel to your organization first, under Organization in the Nikxel window."; return; }
+      if (!r.projects || !r.projects.length) { if (note) note.textContent = "You're not on any project yet. Make one under Organization → Projects."; return; }
+      var pick = el("select", "font:600 14px/1 var(--sans);padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:260px");
+      pick.setAttribute("aria-label", "Project");
+      if (!r.suggested) pick.appendChild(el("option", "", "Pick a project")).value = "";
+      r.projects.forEach(function (p) { var o = el("option", "", p.name); o.value = p.id; o.selected = p.id === r.suggested; pick.appendChild(o); });
+      box.insertBefore(pick, projBtn);
+      var peek = el("button", "border:0;background:none;color:var(--muted);font:500 13px var(--sans);text-decoration:underline;cursor:pointer;padding:0", "See what's sent");
+      peek.type = "button"; box.insertBefore(peek, projBtn.nextSibling);
+      function status() {
+        var name = pick.options[pick.selectedIndex] && pick.value ? pick.options[pick.selectedIndex].textContent : "";
+        projBtn.disabled = !pick.value;
+        if (!note) return;
+        if (r.sent && r.sent.project === pick.value) note.textContent = "Pushed to " + (r.sent.name || name) + " on " + hhmm(r.sent.at) + " ✓ Push again to update it.";
+        else if (pick.value && pick.value === r.suggested && r.why) note.textContent = "Suggested: " + r.why + " Not right? Pick another.";
+        else note.textContent = pick.value ? "Sends these minutes to " + name + ", without the client summary or transcript." : "Which project is this meeting from?";
+      }
+      pick.onchange = status; status();
+      projBtn.onclick = function () {
+        projBtn.disabled = true; pick.disabled = true; if (note) note.textContent = "Pushing…";
+        call("share-project", { project: pick.value }).then(function (s) {
+          projBtn.disabled = false; pick.disabled = false;
+          if (s && s.ok) { r.sent = s.sent; status(); }
+          else if (note) note.textContent = (s && s.error) || "Couldn't push it.";
+        });
+      };
+      peek.onclick = function () {
+        var dlg = el("dialog", "width:min(560px,calc(100vw - 32px));box-sizing:border-box;border:0;border-radius:16px;padding:20px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.3)");
+        dlg.onclose = function () { dlg.remove(); };
+        dlg.appendChild(el("h3", "margin:0 0 10px;font-size:16px", "Exactly what's sent"));
+        dlg.appendChild(el("pre", "max-height:60vh;overflow:auto;white-space:pre-wrap;margin:0 0 14px;padding:10px 12px;background:#f5f5f7;color:#1d1d1f;opacity:1;border-radius:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace", r.body));
+        var close = el("button", "border:0;border-radius:10px;padding:9px 16px;font:600 14px/1 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;background:#1d1d1f;color:#fff;float:right", "Close");
+        close.type = "button"; close.onclick = function () { dlg.close(); }; dlg.appendChild(close);
+        document.body.appendChild(dlg); dlg.showModal();
+      };
+    });
+  })();
+
+  // --- A What's new tour step on this page: the Nikxel window opened this meeting to show where
+  // Push to dashboard is. Dims the rest, points at the bar, then Next hands the tour back.
+  call("coach").then(function (r) {
+    var st = r && r.step, target = document.querySelector(".nx-project");
+    if (!st) return;
+    target = target && target.closest(".client-cta");
+    if (!target) return call("coach-done");
+    window.__nxCoach = true;
+    target.scrollIntoView({ block: "center" });
+    var hole = document.createElement("div"), tip = document.createElement("div"), font = "system-ui,-apple-system,'Segoe UI',sans-serif";
+    hole.style.cssText = "position:fixed;z-index:98;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,12,16,.55);pointer-events:none";
+    tip.style.cssText = "position:fixed;z-index:99;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#5e5ce6;color:#fff;font:14px/1.45 " + font + ";box-shadow:0 12px 40px rgba(0,0,0,.35)";
+    var b = document.createElement("b"), p = document.createElement("p"), row = document.createElement("div"), n = document.createElement("span");
+    b.style.cssText = "display:block;font-size:15px;margin-bottom:4px"; b.textContent = st.title;
+    p.style.cssText = "margin:0 0 12px"; p.textContent = st.text;
+    row.style.cssText = "display:flex;align-items:center;gap:14px"; n.style.cssText = "opacity:.8;font-size:12px;margin-right:auto"; n.textContent = st.n + " of " + st.of;
+    row.appendChild(n); tip.append(b, p, row);
+    function place() {
+      var rc = target.getBoundingClientRect(), pad = 6;
+      Object.assign(hole.style, { left: rc.left - pad + "px", top: rc.top - pad + "px", width: rc.width + pad * 2 + "px", height: rc.height + pad * 2 + "px" });
+      var below = rc.bottom + 14 + tip.offsetHeight < innerHeight;
+      tip.style.left = Math.max(16, Math.min(rc.left, innerWidth - tip.offsetWidth - 16)) + "px";
+      tip.style.top = (below ? rc.bottom + 14 : Math.max(16, rc.top - tip.offsetHeight - 14)) + "px";
+    }
+    function button(label, primary, skip) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = label;
+      x.style.cssText = "border:0;cursor:pointer;font:600 13px " + font + ";border-radius:999px;" + (primary ? "padding:7px 16px;background:#fff;color:#3a38b8" : "padding:7px 0;background:none;color:#fff;text-decoration:underline");
+      x.onclick = function () {
+        hole.remove(); tip.remove(); removeEventListener("resize", place); removeEventListener("scroll", place, true);
+        call("coach-done", skip ? { skip: "1" } : {});
+      };
+      row.appendChild(x);
+    }
+    if (!st.last) button("Skip", false, true);
+    button(st.last ? "Done" : "Next", true, false);
+    document.body.append(hole, tip); place(); setTimeout(place, 400);   // after the scroll settles
+    addEventListener("resize", place); addEventListener("scroll", place, true);
+  });
+
+  // --- Daily page: cross out what stays private, then send the day to the
+  // org dashboard. What was crossed out comes back from <day>.sent.json.
+  var bar = document.querySelector(".nx-send");
+  if (bar) {
+    var sendBtn = bar.querySelector("button"), sentMsg = bar.querySelector(".nx-sent"), profileId = "";
+    var statsRow = bar.querySelector(".nx-stats"), statsBox = statsRow.querySelector("input");
+    var hhmm = function (s) { var d = new Date(s * 1000); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+    call("dashboard-state").then(function (r) {
+      if (!r || r.error) return;
+      bar.hidden = false;
+      profileId = r.profile || "";
+      if (r.org) sendBtn.textContent = "Send to " + r.org;
+      // Other companies' items start unticked the first time this day is opened for this org; after a send, what was saved wins.
+      var skipped = (r.sentAt ? r.skip : r.defaultSkip) || [];
+      document.querySelectorAll("[data-id]").forEach(function (el) {
+        if (skipped.indexOf(el.getAttribute("data-id")) < 0) return;
+        el.classList.add("x");
+        if (el === statsRow) statsBox.checked = false;
+      });
+      if (r.sentAt) sentMsg.textContent = "Sent " + hhmm(r.sentAt);
+    });
+    statsBox.onchange = function () { statsRow.classList.toggle("x", !statsBox.checked); };
+    document.addEventListener("click", function (e) {
+      if (bar.hidden || e.target.closest("a, input, button")) return;
+      var item = e.target.closest("[data-id]"); if (!item || item === statsRow) return;
+      e.preventDefault();   // a click on a task's text crosses it out rather than ticking it
+      item.classList.toggle("x");
+    });
+    sendBtn.onclick = function () {
+      var skip = [].map.call(document.querySelectorAll("[data-id].x"), function (el) { return el.getAttribute("data-id"); });
+      sendBtn.disabled = true; sentMsg.textContent = "Sending…";
+      call("dashboard", { skip: skip.join(","), profile: profileId }).then(function (r) {
+        sendBtn.disabled = false;
+        sentMsg.textContent = (r && r.error) || "Sent ✓ " + hhmm(Date.now() / 1000);
+      });
+    };
+  }
+
+  // --- One-click ERP "Assign" on each action item, when the ERP is
+  // connected. Creates the task (title + matched assignee + due) and opens it
+  // in this browser; the user sets the project and the rest in Odoo.
+  call("erp").then(function (r) {
+    if (!r || !r.connected) return;
+    var mon = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+    function pad(n){ return (n<10?"0":"")+n; }
+    function parseDue(t){
+      var m=(t||"").match(/(\d{1,2})\s+([A-Za-z]{3})/); if(!m) return "";
+      var mo=mon[m[2].toLowerCase()]; if(mo==null) return "";
+      var d=new Date(), dt=new Date(d.getFullYear(),mo,parseInt(m[1],10));
+      if(dt.getTime()<d.getTime()-30*864e5) dt.setFullYear(d.getFullYear()+1); // roll to next year if clearly past
+      return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
+    }
+    document.querySelectorAll("li.task").forEach(function(li){
+      var tEl=li.querySelector(".t"); if(!tEl) return;
+      var title=tEl.textContent.trim();
+      var whoEl=li.querySelector(".chip.who"), who="";
+      if(whoEl){ var c=whoEl.cloneNode(true), av=c.querySelector(".av"); if(av)av.remove(); who=c.textContent.trim(); }
+      var dueEl=li.querySelector(".chip.due"), dueText=dueEl?dueEl.textContent.replace(/^Due\s*/,"").trim():"";
+      var btn=document.createElement("button"); btn.type="button"; btn.className="nx-assign"; var lbl=r.label||"Assign in ERP"; btn.textContent=lbl;
+      btn.onclick=function(e){
+        e.preventDefault(); e.stopPropagation();
+        if(btn.classList.contains("done")){ if(btn._url) window.open(btn._url,"_blank"); return; }
+        if(btn.disabled) return;
+        btn.textContent="Creating…"; btn.disabled=true;
+        call("assign",{ title:title, who:who, due:parseDue(dueText), profile:r.profile||"" }).then(function(r){
+          btn.disabled=false;
+          if(r && r.url){ btn._url=r.url; btn.classList.add("done"); btn.textContent="Open in ERP ✓"; window.open(r.url,"_blank"); }
+          else { btn.textContent=lbl; alert((r&&r.error)||"Couldn't create the task in ERP."); }
+        });
+      };
+      (li.querySelector("label")||li).appendChild(btn);
+    });
+  });
+})();</script><!--/nikxel-share--></body></html>

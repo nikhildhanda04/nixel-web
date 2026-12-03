@@ -47,18 +47,18 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
   let mood: Mood = "idle", title, body;
   if (one("verified")) {
     mood = "done";
-    title = <>You&apos;re <span className="bub">in</span>!</>;
+    title = <>You&apos;re in!</>;
     body = <>We&apos;ve mailed the download links for Mac and Windows{email ? <> to <b className="text-ink">{email}</b></> : null}. Open it on your computer and pick yours.</>;
   } else if (one("sent")) {
     mood = "alert";
-    title = <>Check your <span className="bub">inbox</span>.</>;
+    title = <>Check your inbox.</>;
     body = <>We&apos;ve sent a mail to <b className="text-ink">{email || "you"}</b>. Tap <b className="text-ink">Confirm my email</b> in it and the download links follow straight away. Nothing there? Check spam, or send it again below.</>;
   } else if (one("unsubscribed")) {
-    title = <>You&apos;re <span className="bub">unsubscribed</span>.</>;
+    title = <>You&apos;re unsubscribed.</>;
     body = <>No more mail from us. Your download links still work.</>;
   } else {
     mood = "petted";
-    title = <>Sign up to <span className="bub">use</span> Nikxel.</>;
+    title = <>Sign up to use Nikxel.</>;
     body = <>Enter your email and we&apos;ll send you Nikxel for Mac and Windows.</>;
   }
 

@@ -53,6 +53,11 @@
   for (var b = 13; b >= 0; b--) usageDays.push({ day: day(b), cost: [0.31, 0.52, 0.18, 0.74, 0.44, 0.06, 0.02, 0.39, 0.61, 0.57, 0.22, 0.48, 0.66, 0.35][13 - b], calls: [9, 14, 5, 19, 12, 2, 1, 11, 16, 15, 6, 13, 17, 10][13 - b] });
 
   var S = {
+    // Two profiles, so the sidebar shows the profile switcher (DashboardPage profileMenuHTML).
+    profiles: { active: 'pr-work', profiles: [
+      { id: 'pr-work', name: 'Work', google: 'sam@studio.example', erp: 'erp.studio.example', orgName: 'Small Studio' },
+      { id: 'pr-side', name: 'Side project', google: 'sam.lee@mail.example', orgName: 'Side project' },
+    ] },
     platform: 'mac', section: 'home', library: library, tabs: [], active: null, sideCollapsed: false,
     recording: false, micMuted: false, visible: true, templateShipped: true, openInApp: true, appearance: 'light', tour: false,
     tasks: tasks, people: people,
@@ -109,6 +114,10 @@
   };
 
   var ANSWERS = [
+    // ERP moves and tasks, worded as the app words them (ChatSession.handleMove / makeERPTask).
+    [/^yes\b/i, 'Moved to In Progress:\n- “Pricing page copy”\n- “Onboarding video tour”'],
+    [/move|in progress|stage/i, 'Move these 2 tasks to In Progress?\n- “Pricing page copy” (Pricing, now Assigned)\n- “Onboarding video tour” (Onboarding, now Assigned)\nSay “yes” to move them, or “no”.'],
+    [/make a task|create a task|erp task/i, 'Created “Send Acme the revised quote” in ERP (erp.studio.example) · for Sam Lee · Pricing · due Friday. Opening it so you can review and edit.'],
     [/promise|owe|ali/i, 'You owe **Ali Raza** one thing from yesterday’s pricing call: **the revised quote, in writing, by Friday**. It’s still open.\n\nWant me to draft the email?'],
     [/agree|decid|today/i, 'From today’s **Design sync**:\n\n- Onboarding ships **Friday**, without the video tour.\n- **Mei** finishes the copy by Thursday.\n- **Priya** checks the pricing page first.\n\nYou took the release note.'],
     [/whatsapp|waiting/i, '**Mom** asked you to call when you’re free (I said you’d call after 4). **Ali** is waiting on the quote. Nobody else needs you.'],
@@ -122,7 +131,18 @@
   }
 
   var orgData = {
-    '/api/org': { org: { name: 'Small Studio' }, me: { user_id: 'u-sam', name: 'Sam Lee', role: 'admin' } },
+    '/api/org': { org: { name: 'Small Studio' }, me: { user_id: 'u-sam', name: 'Sam Lee', role: 'admin', perms: ['invite', 'people', 'all_projects', 'projects', 'day_summaries'] } },
+    // Shaped like nikxel-api's /roles and /me/orgs, so the Roles table, Invite and the org switcher have something to show.
+    '/api/roles': [
+      { key: 'owner', name: 'Owner', perms: ['invite', 'people', 'all_projects', 'projects', 'day_summaries', 'chat_all'], fixed: true, people: 1 },
+      { key: 'admin', name: 'Admin', perms: ['invite', 'people', 'all_projects', 'projects', 'day_summaries'], people: 1 },
+      { key: 'lead', name: 'Project lead', perms: ['projects', 'day_summaries'], people: 0 },
+      { key: 'member', name: 'Member', perms: [], people: 2 },
+    ],
+    '/api/me/orgs': [
+      { id: 'o1', name: 'Small Studio', role: 'admin', role_name: 'Admin', active: true },
+      { id: 'o2', name: 'Side project', role: 'owner', role_name: 'Owner', active: false },
+    ],
     '/api/members': [
       { user_id: 'u-sam', name: 'Sam Lee', email: 'sam@studio.example', role: 'admin' },
       { user_id: 'u-priya', name: 'Priya Shah', email: 'priya@studio.example', role: 'owner' },
@@ -133,7 +153,8 @@
       { id: 'p1', name: 'Onboarding', description: 'The new first run', members: [{ user_id: 'u-sam', name: 'Sam Lee' }, { user_id: 'u-mei', name: 'Mei Tan' }], leads: ['u-sam'], last_activity: day(0) },
       { id: 'p2', name: 'Pricing', description: 'Plans and the pricing page', members: [{ user_id: 'u-priya', name: 'Priya Shah' }, { user_id: 'u-sam', name: 'Sam Lee' }], leads: ['u-priya'], last_activity: day(1) },
     ],
-    '/api/shared/mine': { meetings: [], days: [] },
+    '/api/invites': { token: 'demo-invite', url: 'https://nikxel.ai/join/demo-invite' },
+    '/api/shared/mine': { meetings: [{ meeting_id: 'm-design', title: 'Design sync', project_id: 'p1', project_name: 'Onboarding', date: day(0) }, { meeting_id: 'm-acme', title: 'Pricing call with Acme', project_id: 'p2', project_name: 'Pricing', date: day(1) }], days: [{ date: day(1) }] },
   };
 
   // The template dialog's files, kept in memory.

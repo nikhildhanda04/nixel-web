@@ -45,3 +45,6 @@ next-env.d.ts
 /.claude/
 /.impeccable/
 skills-lock.json
+
+# design skill screenshots and browser profiles
+/.taste-skill/

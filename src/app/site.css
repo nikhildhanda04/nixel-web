@@ -1,0 +1,400 @@
+/* Hallmark · shape: Argument (hero, platform, teams, leaders, chat, app, security, tools, close) · genre: modern-minimal · theme: custom (owner's brief: sarvam.ai's hero) · redesign: full · job: book (a demo), sign up second · idea: "two hands reach for each other and Nikxel is the spark between them: people and the company's AI meeting" · vibe: "calm stone, serif, enterprise, local-first, human"
+ * paper: oklch(94% 0.007 85) · accent: oklch(47% 0.1 152) · display: Fraunces · body: Figtree · hero: Creation of Adam, the avatar at the fingertips · nav: wordmark, four links, two pills · footer: mast, wordmark over links · imagery: the real app and dashboard demos, Michelangelo stand-ins in the hero slots · signature: the avatar between the two reaching hands
+ * axes: stone/serif/green · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E3 S4 R3 V4 · weakest: P (proof), no logos or numbers exist, so every section shows the real product instead */
+/* Hallmark · waive 9 · .hero-script · the owner asked for sarvam's hero exactly, its script line over the headline included */
+/* Hallmark · waive 11 · .mac in Showcase.tsx · the owner's existing product demo, kept by request */
+/* ============================================================================
+   The enterprise site (2026-12 redesign). Tokens only below this line.
+   ========================================================================== */
+
+.container { max-width: var(--container); }
+
+/* Buttons: one pair in the page's own colours, with the owner's reference's 3D: a light top edge,
+   a darker foot, a hairline border and a small drop shadow. */
+.btn-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); border: 1px solid transparent;
+  font: 500 15px/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.btn-pill.dark {
+  background: var(--color-ink-2); border-color: var(--color-ink); color: var(--color-paper-3);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-paper-3) 22%, transparent), inset 0 -2px 0 color-mix(in oklab, var(--color-ink) 45%, transparent), 0 1px 2px color-mix(in oklab, var(--color-ink) 30%, transparent), 0 4px 10px -4px color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+.btn-pill.dark:hover { background: var(--color-ink); }
+.btn-pill.light {
+  background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-ink);
+  box-shadow: inset 0 1px 0 var(--color-paper-3), inset 0 -2px 0 color-mix(in oklab, var(--color-ink) 7%, transparent), 0 1px 2px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 4px 10px -4px color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+.btn-pill.light:hover { border-color: var(--color-muted); }
+.btn-pill:hover { transform: translateY(-1px); }
+.btn-pill:active { transform: translateY(1px); box-shadow: inset 0 1px 2px color-mix(in oklab, var(--color-ink) 25%, transparent); }
+.btn-pill:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.btn-pill.big { min-height: 52px; padding: 0 var(--space-xl); font-size: 16px; }
+.on-night .btn-pill.dark { background: var(--color-paper-3); border-color: var(--color-paper-3); color: var(--color-ink); box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--color-ink) 12%, transparent), 0 4px 12px -4px color-mix(in oklab, var(--color-ink) 60%, transparent); }
+.on-night .btn-pill.dark:hover { background: var(--color-paper); }
+.on-night .btn-pill.light { background: transparent; border-color: var(--color-night-muted); color: var(--color-night-ink); box-shadow: none; }
+
+/* Nav: a plain bar on the ground. */
+.site-nav { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); background: var(--color-paper); }
+.site-nav-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; gap: var(--space-lg); }
+.wordmark { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 600 24px/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; }
+/* The app icon's face; multiply drops its white ground into the page's stone. */
+.wordmark img { mix-blend-mode: multiply; }
+.wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.site-nav-links { display: flex; gap: var(--space-xl); font: 400 15px/1 var(--font-body); }
+.site-nav-links a { position: relative; padding: var(--space-sm) 0; color: var(--color-ink-2); text-decoration: none; }
+.site-nav-links a::after { content: ""; position: absolute; inset: auto 0 6px; height: 1px; background: var(--color-ink); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+.site-nav-links a:hover::after, .site-nav-links a[aria-current]::after { transform: scaleX(1); }
+.site-nav-links a:hover { color: var(--color-ink); }
+.site-nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.site-nav-actions { justify-self: end; display: flex; gap: var(--space-xs); }
+@media (max-width: 60rem) {
+  .site-nav-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-nav-links { display: none; }
+}
+@media (max-width: 24rem) { .site-nav-actions .light { display: none; } }
+
+/* Hero: the copy up top, the two hands reaching across the foot of the screen. */
+.nx-hero { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding-top: 72px; overflow: clip; }
+.nx-hero-copy { display: grid; justify-items: center; text-align: center; padding-top: clamp(40px, 9vh, 112px); }
+.nx-hero-script { font: 500 clamp(22px, 1.6vw, 26px)/1 var(--font-outlier); color: var(--color-muted); }
+.nx-hero-title {
+  margin-top: var(--space-md); font-weight: 400; font-size: clamp(32px, 3.5vw, 54px); line-height: 1.08; font-variation-settings: "opsz" 72, "SOFT" 50;
+  letter-spacing: var(--tracking-display); color: var(--color-ink);
+}
+.nx-hero-lead { margin-top: var(--space-lg); max-width: 34ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: var(--color-ink-2); }
+.nx-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+/* The two forearms share one scale: --w is the human arm's width (source 1150 x 637; the robot's
+   1034 x 406 at the same scale, so 0.899w wide, 0.353w tall). Each runs in from its own screen edge
+   (--off pushes both out on a phone), leaving the middle open. The human tip (0.12w above its foot)
+   sits 0.1w above the robot's open palm (0.257w above its foot), so they meet on a slant. */
+.nx-hero-copy { position: relative; z-index: 1; }
+/* The foot spans the full width: the stage stands on the tools bar, a little clear of it. */
+.nx-hero-foot { grid-row: 3; position: relative; }
+.nx-hero-stage { --w: clamp(300px, 36vw, 560px); --off: 0px; position: absolute; inset: auto 0 calc(100% + clamp(8px, 2vh, 24px)); height: calc(var(--w) * 0.791); pointer-events: none; }
+.nx-hand-wrap { position: absolute; }
+.nx-hand-wrap.l { left: var(--off); bottom: calc(var(--w) * 0.237); width: var(--w); }
+.nx-hand-wrap.r { right: var(--off); bottom: 0; width: calc(var(--w) * 0.899); }
+.nx-hand { width: 100%; height: auto; max-width: none; image-rendering: pixelated; }
+.nx-hand.l { animation: reach-l 1.6s var(--ease-out) 200ms both; }
+.nx-hand.r { animation: reach-r 1.6s var(--ease-out) 200ms both; }
+/* Nikxel floats midway between the two tips. */
+.nx-spark { position: absolute; left: calc(50% + var(--w) * 0.0505); bottom: calc(var(--w) * 0.307 - 64px); margin-left: -64px; }
+.nx-spark-float { animation: float 3.6s var(--ease-in-out) 1.4s infinite alternate; }
+.nx-spark-small { display: none; }
+@media (max-width: 40rem) {
+  .nx-hero-stage { --w: 260px; --off: calc(var(--w) * -0.35); }
+  .nx-spark { bottom: calc(var(--w) * 0.307 - 32px); margin-left: -32px; }
+  .nx-spark-big { display: none; }
+  .nx-spark-small { display: block; }
+}
+
+.nx-enter { animation: rise 0.9s var(--ease-out) var(--d, 0ms) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes reach-l { from { opacity: 0; transform: translateX(-72px); } }
+@keyframes reach-r { from { opacity: 0; transform: translateX(72px); } }
+@keyframes float { to { transform: translateY(-10px); } }
+
+/* The tools bar at the foot of the hero. */
+.nx-strip { position: relative; z-index: 1; padding-block: var(--space-md) clamp(20px, 4vh, 40px); }
+.nx-strip-title { font: 500 14px/1.4 var(--font-body); color: var(--color-muted); text-align: center; }
+.nx-strip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-md); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.nx-strip-row li { display: flex; align-items: center; gap: var(--space-xs); font: 500 14px/1 var(--font-body); color: var(--color-ink-2); }
+.nx-strip-row img { width: 22px; height: 22px; object-fit: contain; }
+.nx-strip-row img.wide { width: 44px; }
+@media (max-width: 60rem) {
+  .nx-strip-row { gap: var(--space-md); }
+  .nx-strip-row span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- Shared: headings, night ground, pixel clouds, cards ---------- */
+.nx-h2, .nx-h3, .nx-footer-cols h2 { text-wrap: balance; }
+.nx-h2 { font-weight: 400; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink); font-variation-settings: "opsz" 72, "SOFT" 50; }
+.nx-h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.15; letter-spacing: -0.015em; color: var(--color-ink); font-variation-settings: "opsz" 48, "SOFT" 50; }
+.nx-muted { color: var(--color-muted); font-size: 13px; }
+.on-night { position: relative; background: var(--color-night); color: var(--color-night-ink); overflow: clip; }
+.on-night .nx-h2, .on-night .nx-h3 { color: var(--color-night-ink); }
+/* Soft-edged: a radial mask keeps the dithered clouds from ending in straight lines. */
+.nx-clouds { position: absolute; z-index: 0; width: min(900px, 70vw); aspect-ratio: 16 / 9; background: url("/clouds-night.png") center / contain no-repeat; image-rendering: pixelated; pointer-events: none; opacity: 0.45; -webkit-mask-image: radial-gradient(closest-side, var(--color-ink) 55%, transparent); mask-image: radial-gradient(closest-side, var(--color-ink) 55%, transparent); }
+.nx-clouds.a { left: -12%; bottom: -8%; }
+.nx-clouds.b { right: -14%; top: -18%; transform: scaleX(-1); opacity: 0.3; }
+.nx-clouds.c { right: -18%; bottom: -34%; opacity: 0.3; }
+.on-night .container { position: relative; z-index: 1; }
+
+.nx-card { position: relative; width: min(440px, 100%); padding: var(--space-lg); border-radius: 18px; background: var(--color-paper-3); color: var(--color-ink); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 30px 60px -24px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.nx-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); font-size: 15px; }
+.nx-card-foot { margin-top: var(--space-md); font-size: 13px; color: var(--color-muted); }
+.nx-tag { display: inline-block; margin-right: var(--space-xs); padding: 4px 8px; border-radius: 6px; background: var(--color-paper-2); font-size: 12px; font-weight: 500; color: var(--color-ink-2); }
+.nx-tag.act { background: color-mix(in oklab, var(--color-accent) 14%, var(--color-paper-3)); color: var(--color-accent); }
+.nx-send { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink-2); color: var(--color-paper-3); font-size: 14px; font-weight: 500; transition: background-color var(--dur-long) var(--ease-out); }
+.nx-send.done { background: var(--color-accent); }
+.nx-link { color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
+.nx-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* ---------- How it works: pinned, three steps ---------- */
+/* At rest (no script) a plain list; .js on <html> (added by HowItWorks) pins it for three screens of scroll. */
+.nx-how-pin { position: relative; display: grid; align-items: center; padding-block: var(--section-gap); overflow: clip; }
+.js .nx-how { height: 300vh; }
+.js .nx-how .nx-how-pin { position: sticky; top: 0; height: 100svh; padding-block: 0; }
+.nx-how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: center; }
+.nx-steps { margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.nx-steps li { position: relative; padding: var(--space-xs) 0 var(--space-xs) var(--space-lg); margin-top: var(--space-lg); }
+.nx-step-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: color-mix(in oklab, var(--color-night-muted) 30%, transparent); overflow: hidden; }
+.nx-step-bar > span { position: absolute; inset: 0; background: var(--color-night-ink); transform-origin: top; transform: scaleY(0); }
+.nx-chip { display: inline-block; padding: 4px 8px; border: 1px solid color-mix(in oklab, var(--color-night-muted) 40%, transparent); border-radius: 6px; font: 500 12px/1 var(--font-body); color: var(--color-night-muted); transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.nx-steps h3 { margin-top: var(--space-sm); font: 500 clamp(18px, 1.5vw, 21px)/1.3 var(--font-body); color: var(--color-night-muted); transition: color var(--dur-short) var(--ease-out); }
+.js .nx-how .nx-steps p { display: none; }
+.nx-steps p { margin-top: var(--space-sm); max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--color-night-muted); }
+.nx-steps li.on .nx-chip { color: var(--color-night-ink); border-color: var(--color-night-muted); }
+.nx-steps li.on h3 { color: var(--color-night-ink); }
+.nx-steps li.on p, .js .nx-how .nx-steps li.on p { display: block; animation: rise 0.5s var(--ease-out) both; }
+.nx-how-stage { position: relative; display: grid; gap: var(--space-xl); }
+.nx-how-scene { position: relative; display: grid; place-items: center; min-height: 360px; }
+.js .nx-how .nx-how-stage { height: min(520px, 64svh); }
+.js .nx-how .nx-how-scene { position: absolute; inset: 0; min-height: 0; opacity: 0; transform: translateY(16px) scale(0.97); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+.js .nx-how .nx-how-scene.on { opacity: 1; transform: none; }
+.nx-how-pose { position: absolute; right: 2%; bottom: 4%; }
+.nx-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-md); }
+.nx-face { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-md) 0; border-radius: 12px; background: var(--color-paper-2); }
+.nx-face span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: oklch(52% 0.07 var(--h)); color: var(--color-paper-3); font-weight: 600; }
+.nx-face small { font-size: 13px; color: var(--color-ink-2); }
+.nx-rec { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-error); }
+.nx-rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-error); animation: blink 1.2s steps(2) infinite; }
+.nx-minutes ul { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.nx-minutes li { padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); font-size: 14.5px; line-height: 1.45; }
+.nx-minutes.live li { animation: rise 0.5s var(--ease-out) calc(var(--i) * 420ms + 200ms) both; }
+.nx-share-to { margin-top: var(--space-md); font-size: 15px; }
+.nx-pill-ui { margin-left: var(--space-2xs); padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-paper-2); font-weight: 500; }
+
+/* The pieces that fly in around each scene. */
+.nx-fly-layer { position: absolute; inset: 0; pointer-events: none; }
+.nx-fly { position: absolute; z-index: 2; }
+.js .nx-how .nx-fly { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.9); transition: opacity 0.5s var(--ease-out), transform 0.8s var(--ease-out); }
+.js .nx-how .nx-how-scene.on .nx-fly { opacity: 1; transform: none; transition-delay: var(--d); }
+.nx-fly-in { display: block; animation: float 3.4s var(--ease-in-out) infinite alternate; animation-delay: var(--d); }
+.nx-flychip { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); font: 500 13px/1 var(--font-body); white-space: nowrap; box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--color-black) 70%, transparent); }
+.nx-flychip img { width: 18px; height: 18px; object-fit: contain; }
+.nx-flychip img.wide { width: 34px; }
+.nx-flychip .nx-tag { margin-right: 0; }
+.nx-flychip.toast { background: var(--color-ink-2); color: var(--color-paper-3); }
+.nx-flychip.ok { background: var(--color-accent); }
+.nx-flyface { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: oklch(52% 0.07 var(--h)); color: var(--color-paper-3); font: 600 15px/1 var(--font-body); box-shadow: 0 0 0 3px var(--color-night); }
+.nx-flychip .nx-flyface { width: 22px; height: 22px; font-size: 11px; box-shadow: none; }
+.nx-bars { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.nx-bars i { width: 3px; height: 100%; border-radius: 2px; background: var(--color-error); transform-origin: center; animation: bars 0.9s var(--ease-in-out) infinite alternate; }
+@keyframes bars { from { transform: scaleY(0.25); } }
+.nx-share-note { margin-block: var(--space-sm) var(--space-md); }
+
+/* ---------- Feature rows: alternating, a pose and a working piece of the app ---------- */
+.nx-features { padding-block: var(--section-gap); }
+.nx-features-title { max-width: 18ch; }
+.nx-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; margin-top: var(--section-gap-s); }
+.nx-row.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.nx-row.flip .nx-row-copy { order: 2; }
+.nx-row-pose { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 22px; background: var(--color-paper-2); }
+.nx-row .nx-h3 { margin-top: var(--space-lg); }
+.nx-row-body { margin-top: var(--space-md); max-width: 46ch; font-size: 17px; line-height: 1.6; color: var(--color-ink-2); }
+.nx-facts { margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+.nx-facts li { position: relative; padding-left: var(--space-lg); margin-top: var(--space-xs); font-size: 15px; color: var(--color-ink); }
+.nx-facts li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 6px; height: 6px; background: var(--color-accent); }
+.nx-row-visual { min-width: 0; }
+.nx-shot { overflow: hidden; border-radius: 16px; background: var(--color-paper-3); box-shadow: 0 30px 60px -28px color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.nx-flow { display: grid; gap: var(--space-sm); padding: var(--space-xl); border-radius: 20px; background: var(--color-paper-2); }
+.nx-flow-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-md); align-items: start; padding: var(--space-md) var(--space-lg); border-radius: 14px; border: 1px solid var(--color-rule); background: var(--color-paper-3); opacity: 0.3; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+.nx-flow-card.on { opacity: 1; transform: none; }
+.nx-flow-card img { width: 22px; height: 22px; margin-top: 2px; object-fit: contain; }
+.nx-flow-card img.wide { width: 40px; }
+.nx-flow-card small { display: block; font-size: 12px; color: var(--color-muted); }
+.nx-flow-card b { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; }
+.nx-flow-card p { margin-top: 2px; font-size: 14px; color: var(--color-ink-2); }
+.nx-wait { align-self: center; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: 12px; color: var(--color-ink-2); white-space: nowrap; }
+.nx-day { width: 100%; max-width: 560px; margin-inline: auto; }
+.nx-day ul { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.nx-day li { padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); font-size: 15px; transition: color var(--dur-long) var(--ease-out); }
+.nx-day li.struck { color: var(--color-muted); text-decoration: line-through; }
+.nx-day li .nx-tag { margin-left: var(--space-sm); text-decoration: none; }
+.nx-day-foot { display: flex; justify-content: flex-end; margin-top: var(--space-md); }
+
+/* The chat-during-a-call demo in its half-width row: Nikxel's chat leaves the laptop and sits beside it,
+   at a size it can be read at; the laptop keeps the left 70%. */
+@media (min-width: 900px) {
+  .nx-row-visual .mac { padding-right: 30%; }
+  .nx-row-visual .avchat { right: 0; bottom: 8%; width: 40%; font-size: 13px; }
+  .nx-row-visual .avlog { max-height: min(150px, 14vw); }
+}
+
+/* ---------- How the organization shares, a Hairline figure played by the scroll (OrgFlow) ----------
+   No plate: the figure sits on the page, its five greys pointed at the site's tokens. With script and motion
+   (.live) the section holds still under the nav for three screens while the scroll plays the day. */
+.nx-org { position: relative; padding-block: var(--section-gap-s); }
+.nx-org-pin { display: grid; align-items: center; }
+.nx-org.live { height: 300vh; padding-block: 0; }
+.nx-org.live .nx-org-pin { position: sticky; top: 72px; height: calc(100svh - 72px); }
+.nx-org-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: center; }
+.nx-org-lead { margin-top: var(--space-md); max-width: 38ch; font-size: 18px; color: var(--color-ink-2); }
+.nx-org-steps { margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.nx-org-steps li { position: relative; display: grid; gap: var(--space-2xs); padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); opacity: 0.38; transition: opacity var(--dur-long) var(--ease-out); }
+.nx-org-steps li::before { content: ""; position: absolute; left: 0; top: var(--space-sm); bottom: var(--space-sm); width: 2px; background: var(--color-rule); }
+.nx-org-steps li.on { opacity: 1; }
+.nx-org-steps li.on::before { background: var(--color-ink); }
+.nx-org-steps b { font-weight: 600; font-size: 17px; color: var(--color-ink); }
+.nx-org-steps span { font-size: 15px; line-height: 1.5; color: var(--color-ink-2); }
+.nx-org-figure { position: relative; min-width: 0; }
+.nx-org-stage {
+  --hairline-plate: var(--color-paper); --hairline-hi: var(--color-ink); --hairline-edge: var(--color-muted);
+  --hairline-mid: color-mix(in oklab, var(--color-muted) 50%, var(--color-paper)); --hairline-lo: var(--color-rule);
+  --hairline-stroke: 1.1; width: 100%; cursor: pointer;
+}
+.nx-org-read { position: absolute; top: 0; right: 0; font: 500 14px/1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+/* The handwritten notes over the figure (OrgNotes): Caveat, the site's hand, and arrows that draw themselves in. */
+.nx-notes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.nx-notes text { font: 600 17px/1 var(--font-outlier); fill: var(--color-ink); }
+.nx-note-arrow { fill: none; stroke: var(--color-ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.nx-note-phase text { font-size: 16px; fill: var(--color-accent); animation: rise 0.5s var(--ease-out) both; }
+/* pathLength 1, so a dash of 1 is the whole arrow: it draws itself in from the note to the sheet. */
+.nx-note-phase .nx-note-arrow { stroke: var(--color-accent); stroke-dasharray: 1; animation: draw 0.7s var(--ease-out) 0.15s both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* Step two's question, and the automation demo's toggles. */
+.nx-minutes li.nx-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); font-weight: 500; }
+.nx-ask-btns { display: inline-flex; gap: var(--space-xs); }
+.nx-ask-btns .nx-send, .nx-ask-btns .nx-pill-ui { min-height: 30px; font-size: 13px; }
+.nx-auto .nx-notice { width: 100%; padding: var(--space-md) var(--space-lg); }
+.nx-notice small { font-size: 12px; color: var(--color-accent); }
+.nx-notice b { display: block; margin-top: var(--space-2xs); font-size: 15px; }
+.nx-notice p { margin: var(--space-2xs) 0 var(--space-sm); font-size: 14px; color: var(--color-ink-2); }
+.nx-toggle { position: relative; align-self: center; width: 30px; height: 18px; border-radius: var(--radius-pill); background: var(--color-rule); }
+.nx-toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-paper-3); }
+.nx-toggle.on { background: var(--color-accent); }
+.nx-toggle.on::after { transform: translateX(12px); }
+
+/* ---------- Ask it on day one (TryIt) ---------- */
+.nx-try { padding-block: var(--section-gap); }
+.nx-try-lead { margin-top: var(--space-md); font-size: 18px; color: var(--color-ink-2); }
+/* The rail fades out at both edges; the track slides under the fades. */
+.nx-try-rail { margin-top: var(--space-2xl); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, var(--color-black) 8%, var(--color-black) 92%, transparent); }
+.nx-try-track { display: flex; gap: var(--space-md); width: max-content; margin: 0; padding: 0 8%; list-style: none; }
+.nx-try-card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-sm); width: 340px; min-height: 220px; padding: var(--space-lg); border-radius: 16px; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule); scroll-snap-align: center; }
+.nx-try-card small { font-size: 13px; color: var(--color-muted); }
+.nx-try-card q { font: 400 23px/1.3 var(--font-display); color: var(--color-ink); quotes: "“" "”"; }
+.nx-try-foot { font-size: 13px; color: var(--color-muted); }
+/* Pinned (script on, motion allowed): the section holds still under the nav while the scroll slides the rail. */
+.js .nx-try.pinned { height: 300vh; padding-block: 0; }
+.js .nx-try.pinned .nx-try-pin { position: sticky; top: 72px; height: calc(100svh - 72px); display: grid; align-content: center; }
+.js .nx-try.pinned .nx-try-rail { overflow-x: clip; }
+@media (max-width: 40rem) { .nx-try-card { width: 78vw; max-width: 300px; } }
+
+/* ---------- Security, close, footer ---------- */
+.nx-security { padding-block: var(--section-gap); }
+.nx-security-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-xl); }
+.nx-security-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: var(--space-2xl) 0 var(--space-xl); padding: 0; list-style: none; }
+.nx-security-facts b { display: block; font: 400 24px/1.2 var(--font-display); color: var(--color-night-ink); }
+.nx-security-facts p { margin-top: var(--space-sm); font-size: 16px; line-height: 1.6; color: var(--color-night-muted); }
+.nx-close { padding-block: var(--section-gap); }
+.nx-close-inner { display: grid; justify-items: center; text-align: center; }
+.nx-close-inner .nx-h2 { margin-top: var(--space-lg); }
+.nx-close-lead { margin-top: var(--space-md); font-size: 17px; color: var(--color-ink-2); }
+/* The footer: the dithered wave (DitherWave), flipped to rise from below in charcoal on stone,
+   then a body in the wave's own deepest tone (dither-wave.css mixes its colour 82% with black). */
+.nx-footer { overflow: clip; --dh-accent: var(--color-ink-2); --dh-bg: var(--color-paper); color: var(--color-night-ink); }
+/* The art is drawn 1280 x 620 and sliced to fill; give it the height its width needs (620/1280) so a
+   wide screen never slices its far edge off, and the section enough room to show all of it. */
+.nx-foot-wave { --art-h: max(620px, 48.44vw); }
+.nx-foot-wave .dh-wave { min-height: calc(var(--art-h) * 0.8); }
+/* In the art's own (unflipped) coordinates the dots end at its foot in a straight line on the left; fade it. */
+.nx-foot-wave .dh-wave-art { inset: auto 0 calc(var(--art-h) * -0.22); height: var(--art-h); transform: scaleY(-1); -webkit-mask-image: linear-gradient(to top, transparent 0%, var(--color-ink) 22%); mask-image: linear-gradient(to top, transparent 0%, var(--color-ink) 22%); }
+/* The soft solid under the dots is filled with the band's own charcoal, not the sea gradient, whose pale end
+   reached its foot and left a lighter strip above the band. */
+.nx-foot-wave .dh-wave-art > g > path.dh-wave-tide { fill: color-mix(in srgb, var(--dh-wave-colour) 82%, var(--color-black)); }
+/* The soft blur filters in linear RGB by default, which nudged the dark a shade warm against the band; in sRGB,
+   like the wave's dot filter, it keeps the colour it was given. */
+.nx-foot-wave .dh-wave-art filter { color-interpolation-filters: sRGB; }
+/* No lighter band between the solid parts: the sea's middle stop takes the deep tone too. */
+.nx-foot-wave .dh-wave-mid { stop-color: color-mix(in srgb, var(--dh-wave-colour) 82%, var(--color-black)); }
+.nx-foot-wave .dh-wave-content { display: none; }
+/* The wave's soft solid edge is a touch transparent; with the stone behind it, its solid part read lighter than
+   the band below and left a seam. The band's own charcoal sits behind the art's always-solid foot (its last 12%
+   here: the 200-unit solid rect, art bottom -22%, section 80% of the art), so no edge shows through the dots. */
+.nx-foot-wave .dh-wave::before { content: ""; position: absolute; inset: 88% 0 0; background: color-mix(in srgb, var(--dh-accent) 82%, var(--color-black)); }
+.nx-foot-body { position: relative; margin-top: -2px; padding-top: var(--space-lg); background: color-mix(in srgb, var(--dh-accent) 82%, var(--color-black)); }
+.nx-footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-2xl); }
+.nx-footer-line { max-width: 24ch; font: 400 24px/1.3 var(--font-display); }
+.nx-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.nx-footer-cols h2 { font: 500 13px/1.4 var(--font-body); color: var(--color-night-muted); }
+.nx-footer-cols ul { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.nx-footer-cols li { margin-top: var(--space-xs); }
+.nx-footer-cols a { display: inline-block; padding: var(--space-2xs) 0; color: var(--color-night-ink); font-size: 15px; text-decoration: none; }
+.nx-footer-cols a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.nx-footer-cols a:focus-visible { outline: 2px solid var(--color-night-ink); outline-offset: 2px; }
+.nx-footer-mark { margin-top: var(--space-2xl); padding-bottom: var(--space-xl); font: 400 clamp(96px, 21vw, 300px)/0.8 var(--font-display); letter-spacing: -0.04em; color: color-mix(in oklab, var(--color-night-ink) 12%, transparent); }
+
+/* ---------- Legal pages ---------- */
+.nx-legal { padding-block: 140px var(--section-gap); }
+.nx-legal article { max-width: 720px; margin-inline: auto; font-size: 16px; line-height: 1.65; color: var(--color-ink-2); }
+.nx-legal article > .nx-muted { margin-top: var(--space-sm); }
+.nx-legal h2 { margin-top: var(--space-xl); font: 400 24px/1.25 var(--font-display); color: var(--color-ink); }
+.nx-legal h3 { margin-top: var(--space-lg); font: 600 17px/1.3 var(--font-body); color: var(--color-ink); }
+.nx-legal p, .nx-legal ul { margin-top: var(--space-sm); }
+.nx-legal ul { padding-left: var(--space-lg); list-style: disc; }
+.nx-legal li { margin-top: var(--space-xs); }
+.nx-legal b { color: var(--color-ink); }
+.nx-legal a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- The old classes the sign-up page still uses, in the new theme ----------
+   globals.css loads after this file, so each selector is doubled to outrank the old rule. */
+.display.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; font-variation-settings: "opsz" 72, "SOFT" 50; }
+.bub.bub::before { display: none; }
+.tag.tag { display: none; }
+.sticker.sticker { border-radius: 20px; background-color: var(--color-paper-3); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 24px 48px -28px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.pill.pill::before, .btn.btn::before { filter: none; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule), inset 0 -2px 0 color-mix(in oklab, var(--color-ink) 7%, transparent), 0 1px 2px color-mix(in oklab, var(--color-ink) 10%, transparent); }
+.pill.dark.dark::before, .btn-red.btn-red::before { background: var(--color-ink-2); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-paper-3) 22%, transparent), inset 0 -2px 0 color-mix(in oklab, var(--color-ink) 45%, transparent), 0 4px 10px -4px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.pill.pill, .btn.btn { font-weight: 500; font-size: 16px; transition: transform var(--dur-short) var(--ease-out); }
+.pill.pill:hover, .btn.btn:hover { transform: translateY(-1px); }
+
+/* ---------- Sign-in (the guide itself is styled in app/dashboard/guide.css) ---------- */
+.nx-signin { display: grid; place-items: center; min-height: 100svh; padding-block: 120px var(--section-gap-s); }
+.nx-signin-card { display: grid; justify-items: center; gap: var(--space-md); width: min(460px, 100%); padding: var(--space-2xl) var(--space-xl); border-radius: 24px; background: var(--color-paper-3); text-align: center; box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 8%, transparent), 0 30px 60px -30px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.nx-signin-lead { font-size: 17px; color: var(--color-ink-2); }
+.nx-signin-error { width: 100%; padding: var(--space-sm) var(--space-md); border-radius: 12px; background: color-mix(in oklab, var(--color-error) 10%, var(--color-paper-3)); color: var(--color-ink); font-size: 15px; }
+.nx-google { gap: var(--space-sm); width: 100%; }
+
+
+@keyframes blink { 50% { opacity: 0.2; } }
+
+@media (max-width: 60rem) {
+  .nx-how-grid, .nx-row, .nx-footer-top, .nx-org-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .nx-org.live .nx-org-grid { gap: var(--space-md); }
+  .nx-org-steps li { padding-block: var(--space-2xs); }
+  .nx-org-steps span { display: none; }
+  .nx-row.flip { grid-template-columns: minmax(0, 1fr); }
+  .nx-row.flip .nx-row-copy { order: 0; }
+  .js .nx-how .nx-how-stage { height: min(380px, 44svh); }
+  .nx-how-pose { transform: scale(0.6); transform-origin: right bottom; }
+  .nx-steps li { margin-top: var(--space-sm); }
+  .nx-security-facts { grid-template-columns: minmax(0, 1fr); }
+  .nx-security-pose { display: none; }
+}
+@media (max-width: 40rem) {
+  .nx-steps h3 { font-size: 16px; }
+  .nx-steps p { font-size: 14.5px; }
+  .nx-how-stage .nx-card { padding: var(--space-md); }
+  .nx-faces { gap: var(--space-xs); }
+  .nx-face { padding: var(--space-xs) 0; }
+  .nx-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nx-wait { display: none; }
+  .nx-fly.opt { display: none; }
+  .nx-how-pose { right: -4%; bottom: -10%; }
+  .nx-flow { padding: var(--space-md); }
+}
+
+/* Reduced motion: everything rests where it ends; the pinned section is already a plain list (HowItWorks). */
+@media (prefers-reduced-motion: reduce) {
+  .nx-enter, .nx-hand, .nx-spark-float, .nx-fly-in, .nx-bars i, .nx-rec::before, .nx-minutes.live li, .nx-steps li.on p { animation: none; }
+  .js .nx-how .nx-fly { transition: none; }
+  .nx-org-steps li { transition: none; }
+  .nx-note-phase text, .nx-note-phase .nx-note-arrow { animation: none; }
+  .nx-how-scene, .nx-flow-card, .btn-pill, .nx-send { transition: none; }
+}

@@ -1,33 +1,47 @@
 import Link from "next/link";
-import { Sprite } from "./Sprite";
+import { DEMO } from "@/lib/links";
+import { DitherWave } from "./DitherWave";
 
+const COLS: { title: string; links: [string, string][] }[] = [
+  { title: "Product", links: [["/#how", "How it works"], ["/#platform", "Platform"], ["/#organization", "Organization"], ["/#try", "Try it"], ["/#security", "Security"]] },
+  { title: "Company", links: [[DEMO, "Book a demo"], ["/sign-in", "Sign in"], ["mailto:hi@nikxel.ai", "hi@nikxel.ai"]] },
+  { title: "Legal", links: [["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]] },
+];
+
+/**
+ * The footer: the page's stone breaks into a charcoal dot grid with a slow tide (designs.here's
+ * dithered wave, flipped so it rises from below), then the solid band that holds the links.
+ */
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-[#1d2620] px-6 pt-16 text-center text-[#cfdcd2]">
-      <div className="mx-auto mb-3 w-fit">
-        <Sprite mood="idle" size={64} />
+    <footer className="nx-footer">
+      <div className="nx-foot-wave">
+        <DitherWave />
       </div>
-      <p className="text-[22px] font-extrabold tracking-[-0.02em] text-white">Nikxel</p>
-      <p className="mx-auto mt-2 max-w-[40ch] text-[17px] font-medium">Your meetings and your day, done for you. A pixel buddy for macOS and Windows.</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2 text-[15px] font-semibold">
-        <Link href="/#features" className="rounded-full px-4 py-2 hover:bg-white/10">Features</Link>
-        <Link href="/#how" className="rounded-full px-4 py-2 hover:bg-white/10">How it works</Link>
-        <Link href="/#team" className="rounded-full px-4 py-2 hover:bg-white/10">Teams</Link>
-        {/* <Link href="/setup" className="rounded-full px-4 py-2 hover:bg-white/10">Setup</Link> */}
-        <Link href="/signup" className="rounded-full px-4 py-2 text-pink-d hover:bg-white/10">Sign up</Link>
-        <a href="mailto:hi@nikxel.ai" className="rounded-full px-4 py-2 hover:bg-white/10">hi@nikxel.ai</a>
+      <div className="nx-foot-body">
+        <div className="container">
+          <div className="nx-footer-top">
+            <p className="nx-footer-line">The context layer for AI-first companies. On macOS and Windows.</p>
+            <nav aria-label="Footer" className="nx-footer-cols">
+              {COLS.map((c) => (
+                <div key={c.title}>
+                  <h2>{c.title}</h2>
+                  <ul>
+                    {c.links.map(([href, label]) => (
+                      <li key={label}>
+                        {href.startsWith("/") ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          </div>
+          <p className="nx-footer-mark" aria-hidden>
+            Nikxel
+          </p>
+        </div>
       </div>
-      <div className="mt-2 flex justify-center gap-2 text-[14px] font-semibold text-[#9fb0a4]">
-        <Link href="/privacy" className="rounded-full px-3 py-1.5 hover:bg-white/10 hover:text-white">Privacy Policy</Link>
-        <Link href="/terms" className="rounded-full px-3 py-1.5 hover:bg-white/10 hover:text-white">Terms of Service</Link>
-      </div>
-      {/* Giant wordmark, cut in half by the page's bottom edge and fading out toward the top. */}
-      <p
-        aria-hidden
-        className="pointer-events-none -mb-[0.36em] mt-14 select-none bg-[linear-gradient(to_top,var(--pink)_0%,var(--pink)_42%,rgb(143_217_168/.3)_75%,transparent_100%)] bg-clip-text text-[clamp(96px,36vw,640px)] font-extrabold leading-[0.78] tracking-[-0.06em] text-transparent"
-      >
-        nikxel
-      </p>
     </footer>
   );
 }

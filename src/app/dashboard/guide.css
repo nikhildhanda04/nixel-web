@@ -1,0 +1,85 @@
+/* Hallmark · the guide (/dashboard), loaded only by its layout · system: site.css and tokens.css · genre: modern-minimal */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R3 V3 · weakest: V, the screens are slots until the owner's screenshots land */
+.nx-guide { min-height: 100svh; background: var(--color-paper); }
+.nx-guide-bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-md); height: 64px; padding-inline: var(--space-lg); background: var(--color-paper); box-shadow: 0 1px 0 var(--color-rule); }
+.nx-guide-label { font-size: 15px; color: var(--color-muted); }
+.nx-guide-who { display: flex; align-items: center; gap: var(--space-md); margin-left: auto; }
+.nx-guide-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: var(--container); margin-inline: auto; }
+.nx-guide-side { position: sticky; top: 64px; align-self: start; max-height: calc(100svh - 64px); overflow-y: auto; padding: var(--space-xl) var(--space-lg); }
+.nx-guide-nav > a, .nx-guide-nav li a { display: block; padding: var(--space-xs) var(--space-sm); border-radius: 8px; color: var(--color-ink-2); font-size: 15px; text-decoration: none; }
+.nx-guide-nav a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.nx-guide-nav a[aria-current] { background: var(--color-paper-3); color: var(--color-ink); font-weight: 500; box-shadow: inset 0 0 0 1px var(--color-rule); }
+.nx-guide-nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nx-guide-nav h2 { margin: var(--space-lg) 0 var(--space-xs); padding-inline: var(--space-sm); font: 500 13px/1.4 var(--font-body); color: var(--color-muted); }
+.nx-guide-nav ul { margin: 0; padding: 0; list-style: none; }
+.nx-guide-main { min-width: 0; padding: var(--space-2xl) var(--space-xl) var(--section-gap); }
+.nx-guide-hero { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); }
+.nx-guide-lead { margin-top: var(--space-sm); font-size: 18px; color: var(--color-ink-2); }
+.nx-quick { margin-top: var(--space-2xl); padding: var(--space-xl); border-radius: 20px; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.nx-quick ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-xl); margin: var(--space-lg) 0; padding-left: var(--space-lg); }
+.nx-quick li b { display: block; font-weight: 600; }
+.nx-quick li span { font-size: 15px; color: var(--color-ink-2); }
+.nx-guide-group { margin: var(--space-2xl) 0 var(--space-md); font: 500 14px/1.4 var(--font-body); color: var(--color-muted); }
+.nx-topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-md); }
+.nx-topic { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-lg); border-radius: 16px; background: var(--color-paper-3); color: var(--color-ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-rule); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.nx-topic:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-muted); }
+.nx-topic:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.nx-topic b { font: 400 20px/1.25 var(--font-display); }
+.nx-topic span { font-size: 15px; color: var(--color-ink-2); }
+.nx-topic small { margin-top: var(--space-xs); font-size: 13px; color: var(--color-muted); }
+.nx-steps-guide { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.nx-steps-guide li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-xl); align-items: start; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); counter-increment: step; }
+.nx-step-copy h2 { font: 400 22px/1.25 var(--font-display); }
+.nx-step-copy h2::before { content: counter(step) ". "; color: var(--color-muted); }
+.nx-step-copy p { margin-top: var(--space-xs); font-size: 16px; line-height: 1.6; color: var(--color-ink-2); }
+.nx-shotimg { width: 100%; border-radius: 12px; box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 10%, transparent), 0 20px 40px -24px color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.nx-slot { display: grid; align-content: center; justify-items: center; gap: var(--space-xs); aspect-ratio: 16 / 10; padding: var(--space-lg); border-radius: 12px; background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-rule); text-align: center; }
+.nx-slot b { font: 500 13px/1.4 var(--font-body); color: var(--color-ink-2); }
+.nx-slot span { max-width: 36ch; font-size: 14px; color: var(--color-muted); }
+.nx-next { display: grid; gap: var(--space-2xs); margin-top: var(--space-2xl); padding: var(--space-lg); border-radius: 16px; background: var(--color-paper-3); color: var(--color-ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-rule); }
+.nx-next small { font-size: 13px; color: var(--color-muted); }
+.nx-next b { font: 400 22px/1.25 var(--font-display); }
+.nx-next:hover { box-shadow: inset 0 0 0 1px var(--color-muted); }
+.nx-next:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 60rem) {
+  .nx-guide-body { grid-template-columns: minmax(0, 1fr); }
+  .nx-guide-side { position: static; max-height: none; padding-bottom: 0; }
+  .nx-guide-main { padding-inline: var(--space-md); }
+  .nx-steps-guide li, .nx-quick ol { grid-template-columns: minmax(0, 1fr); }
+  .nx-guide-hero .pixel { display: none; }
+}
+.nx-guide-nav h2, .nx-step-copy h2, .nx-guide-group { text-wrap: balance; }
+.nx-topic:active, .nx-next:active { transform: translateY(0) scale(0.99); }
+.nx-guide-nav a:active { background: var(--color-paper-2); }
+@media (prefers-reduced-motion: reduce) {
+  .nx-topic, .nx-next { transition: none; }
+  .nx-topic:hover, .nx-topic:active, .nx-next:active { transform: none; }
+}
+/* Each step's instructions: numbered, the real button names in the words. */
+.nx-steps-guide li li { display: list-item; padding: 0; border: 0; counter-increment: none; }
+.nx-how-to { margin: var(--space-md) 0 0; padding-left: var(--space-lg); list-style: decimal; }
+.nx-how-to li { margin-top: var(--space-xs); padding-left: var(--space-2xs); font-size: 15px; line-height: 1.55; color: var(--color-ink); }
+.nx-how-to li::marker { color: var(--color-muted); font-size: 14px; }
+.nx-tip { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: 10px; background: var(--color-paper-2); font-size: 14px; line-height: 1.5; color: var(--color-ink-2); }
+
+/* Search: ⌘K / Ctrl K, or the button in the bar. */
+.nx-search-btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; margin-left: var(--space-md); padding: 0 var(--space-xs) 0 var(--space-sm); border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper-3); color: var(--color-muted); font: 400 14px/1 var(--font-body); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
+.nx-search-btn:hover { border-color: var(--color-muted); color: var(--color-ink-2); }
+.nx-search-btn:active { background: var(--color-paper-2); }
+.nx-search-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nx-search-btn kbd { margin-left: var(--space-lg); padding: 4px 8px; border-radius: 6px; background: var(--color-paper-2); font: 500 12px/1.4 var(--font-body); color: var(--color-ink-2); }
+.nx-search { width: min(640px, 100% - 32px); max-height: min(560px, 80vh); margin: 12vh auto auto; padding: 0; border: 0; border-radius: 16px; background: var(--color-paper-3); color: var(--color-ink); box-shadow: 0 30px 80px -20px color-mix(in oklab, var(--color-black) 45%, transparent); overflow: hidden; }
+.nx-search::backdrop { background: color-mix(in oklab, var(--color-ink) 30%, transparent); }
+.nx-search-box { display: flex; flex-direction: column; max-height: inherit; }
+.nx-search input { width: 100%; padding: var(--space-md) var(--space-lg); border: 0; border-bottom: 1px solid var(--color-rule); background: transparent; color: var(--color-ink); font: 400 17px/1.4 var(--font-body); outline: none; }
+.nx-search input:focus-visible { box-shadow: inset 0 -2px 0 var(--color-focus); }
+.nx-search-list { margin: 0; padding: var(--space-xs); overflow-y: auto; list-style: none; }
+.nx-search-list li { display: grid; gap: 2px; padding: var(--space-sm) var(--space-md); border-radius: 10px; cursor: pointer; }
+.nx-search-list li[aria-selected="true"] { background: var(--color-paper-2); }
+.nx-search-list small { font-size: 12px; color: var(--color-muted); }
+.nx-search-list b { font-weight: 600; font-size: 15px; }
+.nx-search-list span { font-size: 14px; color: var(--color-ink-2); }
+.nx-search-list .nx-search-none { cursor: default; font-size: 14px; color: var(--color-muted); }
+.nx-steps-guide > li { scroll-margin-top: 80px; }
+@media (max-width: 40rem) { .nx-search-btn { font-size: 0; gap: 0; } .nx-search-btn kbd { display: none; } .nx-guide-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-search-btn { transition: none; } }
