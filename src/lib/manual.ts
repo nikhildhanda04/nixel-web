@@ -20,19 +20,19 @@ export const TOPICS: Topic[] = [
   {
     slug: "getting-started",
     title: "Install and set up",
-    line: "From the welcome email to Nikxel on your screen: the setup wizard, one screen at a time.",
+    line: "From the download to Nikxel on your screen: the setup wizard, one screen at a time.",
     group: "Start",
     steps: [
       {
         title: "Download Nikxel",
-        line: "The download links arrive in your welcome email.",
+        line: "The download buttons are on the website the moment you sign up.",
         how: [
-          "Sign up at nikxel.ai with your email or Continue with Google.",
-          "Open the email called “Welcome to Nikxel”. If you signed up with your email, confirm it first from the mail we sent.",
-          "Click Download for Mac or Download for Windows.",
+          "Click Download at nikxel.ai, then sign up with your email or Continue with Google.",
+          "Click Download for Mac or Download for Windows. The same two buttons are in the welcome email we send you.",
           "Mac: open the downloaded file and drag Nikxel into Applications, then open it from there. Windows: run the installer.",
+          "Open Nikxel and sign in with Google. We'll let you in, and you'll get an email when you're approved.",
         ],
-        tip: "Open the email on the computer you want Nikxel on: that's the one that records and writes up your day.",
+        tip: "Download on the computer you want Nikxel on: that's the one that records and writes up your day.",
         shot: "start-download",
         capture: "The welcome email with its two download buttons.",
       },

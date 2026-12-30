@@ -50,6 +50,11 @@
 .site-nav-links a:hover { color: var(--color-ink); }
 .site-nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .site-nav-actions { justify-self: end; display: flex; gap: var(--space-xs); }
+/* Three pills share the bar. At 24px of side padding they came to about 367px, wider than the 355px
+   column beside the four links at full width, so they take 16px (about 320px). Below 74rem that column
+   is too narrow for all three, so Sign in (it stays in the footer) steps aside. */
+.site-nav-actions .btn-pill { padding-inline: var(--space-md); }
+@media (max-width: 74rem) { .site-nav-actions .site-nav-signin { display: none; } }
 @media (max-width: 60rem) {
   .site-nav-row { grid-template-columns: minmax(0, 1fr) auto; }
   .site-nav-links { display: none; }
