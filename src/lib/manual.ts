@@ -740,12 +740,13 @@ export const TOPICS: Topic[] = [
     steps: [
       {
         title: "What can leave your computer",
-        line: "Only what you send, and nothing else.",
+        line: "What you send to your team, plus the sign-in check.",
         how: [
           "Open Organization → Overview. Under What can leave your computer:",
           "A meeting's minutes, without the client summary, to one project, when you click Send.",
           "Your day's work summary, after you cross out anything you'd rather keep.",
           "Never your recordings, transcripts, WhatsApp, email or what you do on this computer.",
+          "Nikxel also sends the sign-in check: your Google name and email, this computer's name and type, the Nikxel version and the time. Never anything you record, write or say.",
         ],
         tip: "Text is processed by the AI agent you chose, on your own account. Audio never leaves your computer.",
         shot: "priv-leave",
