@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <Legal tag="/* privacy */" title={<>Privacy Policy</>} updated="30 November 2026">
+    <Legal tag="/* privacy */" title={<>Privacy Policy</>} updated="30 December 2026">
       <p>
         Nikxel is a desktop app for macOS and Windows that records and summarises your meetings, writes up your day and
         helps with WhatsApp, email, calendar and your ERP. This policy explains what data Nikxel handles, where it goes
@@ -22,8 +22,8 @@ export default function Privacy() {
         <li><b>Most of your data lives on your computer.</b> Recordings, transcripts, minutes, day logs and settings are plain files on your machine.</li>
         <li><b>Audio never leaves your computer.</b> It is transcribed locally and the recording is deleted after processing.</li>
         <li><b>Text is processed by the AI agent you choose.</b> Nikxel does not run its own AI. It sends text (such as transcripts, chats, emails, files and ERP pages) to the AI command-line tool you install and sign in to (Claude Code, Codex, OpenCode or Antigravity), and that provider processes it under your own account and their terms.</li>
-        <li><b>Our servers only hold what you share with a team, plus your sign-up details.</b></li>
-        <li><b>No ads, no analytics, no telemetry, no selling data.</b></li>
+        <li><b>Our servers only hold what you share with a team, your sign-up details, and a sign-in record.</b> The record is who you are and which computer, never anything you record, write or say.</li>
+        <li><b>No ads, no analytics, no selling data.</b> Apart from services you connect and teams you join, the only regular contact with our servers is the hourly sign-in check described in &ldquo;Signing in to Nikxel&rdquo; below.</li>
       </ul>
 
       <h2>1. Data on your computer</h2>
@@ -122,7 +122,15 @@ export default function Privacy() {
         <li>If you create a custom avatar from a photo, the photo is resized and sent through our server to Google Gemini to draw it. We don&apos;t store the photo.</li>
       </ul>
 
-      <h2>7. Who processes data for us</h2>
+      <h2>7. Signing in to Nikxel</h2>
+      <p>
+        Nikxel asks you to sign in with Google before it starts. When you do, and about once an hour while it runs, it
+        sends our server your Google name and email, this computer&apos;s name and type, the Nikxel version, and the
+        time. We use this only to decide whether your copy may run and to see who uses Nikxel. Nothing you record, write
+        or say is sent.
+      </p>
+
+      <h2>8. Who processes data for us</h2>
       <ul>
         <li><b>Amazon Web Services</b>: hosts our database.</li>
         <li><b>Vercel</b>: hosts the admin dashboard.</li>
@@ -131,31 +139,31 @@ export default function Privacy() {
       </ul>
       <p>We don&apos;t sell or rent personal data, and we don&apos;t share it for advertising.</p>
 
-      <h2>8. Keeping and deleting data</h2>
+      <h2>9. Keeping and deleting data</h2>
       <p>
-        Data on your computer is yours to keep or delete. On our servers we keep your account, sign-up and shared team
-        content until you ask us to delete it, or until your organization deletes it. To delete your account and
+        Data on your computer is yours to keep or delete. On our servers we keep your account, sign-up, sign-in record and
+        shared team content until you ask us to delete it, or until your organization deletes it. To delete your account and
         everything we hold about you, or to get a copy of it, email <a href="mailto:hi@nikxel.ai">hi@nikxel.ai</a> from
         the address on your account. We&apos;ll do it within 30 days. Depending on where you live, you may have further
         rights to access, correct, delete or object to processing of your data. Contact us to use them.
       </p>
 
-      <h2>9. Security</h2>
+      <h2>10. Security</h2>
       <p>
         Connections to our servers use HTTPS. Sign-in tokens are stored hashed on our side and as owner-only files on
         your computer. No system is perfectly secure, so please keep your computer and accounts protected.
       </p>
 
-      <h2>10. Children</h2>
+      <h2>11. Children</h2>
       <p>Nikxel is not for children under 16, and we don&apos;t knowingly collect their data.</p>
 
-      <h2>11. Recording other people</h2>
+      <h2>12. Recording other people</h2>
       <p>
         Recording laws differ by country and state, and some require everyone on a call to agree. You are responsible
         for telling people and getting their consent before recording them or letting Nikxel reply to them.
       </p>
 
-      <h2>12. Changes</h2>
+      <h2>13. Changes</h2>
       <p>
         If we change this policy we&apos;ll update the date above, and for significant changes we&apos;ll tell you by
         email or in the app. See also our <Link href="/terms">Terms of Service</Link>.

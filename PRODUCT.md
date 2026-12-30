@@ -23,7 +23,7 @@ Not a meeting summarizer. One local-first assistant that connects Google (Gmail,
 - HR and knowledge transfer: day summaries, who owes what, shared minutes per project.
 
 ## Capabilities and Constraints
-- Privacy claim (confirmed 2026-12-02, matched to the privacy policy): local-first, shared by choice. Audio never leaves the machine (transcribed locally, deleted after). Text goes only to the AI agent the user chooses, on their own account. Nothing reaches the team until someone clicks Send. No ads, analytics or telemetry. Never claim "no data leaves, ever" or that transcripts stay local.
+- Privacy claim (confirmed 2026-12-02, the sign-in check added 2026-12-30, matched to the privacy policy): local-first, shared by choice. Audio never leaves the machine (transcribed locally, deleted after). Text goes only to the AI agent the user chooses, on their own account. Nothing reaches the team until someone clicks Send. No ads or analytics. Apart from services the user connects and teams they join, the only regular contact with our server is the hourly sign-in check (who and which computer, never content). Never claim "no data leaves, ever", "no telemetry" or that transcripts stay local.
 - Primary action: Book a demo (mailto hi@nikxel.ai). Secondary: Download (/signup: sign up, then the Mac and Windows downloads right away) for individuals.
 
 ## Brand Commitments
