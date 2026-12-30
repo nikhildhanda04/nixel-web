@@ -5,7 +5,7 @@ import { DitherWave } from "./DitherWave";
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Product", links: [["/#how", "How it works"], ["/#platform", "Platform"], ["/#organization", "Organization"], ["/#try", "Try it"], ["/#security", "Security"]] },
   { title: "Company", links: [[DEMO, "Book a demo"], ["/sign-in", "Sign in"], ["mailto:hi@nikxel.ai", "hi@nikxel.ai"]] },
-  { title: "Legal", links: [["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]] },
+  { title: "Legal", links: [["/privacy", "Privacy Policy"], ["/privacy/mobile", "Mobile Privacy Policy"], ["/terms", "Terms of Service"]] },
 ];
 
 /**
