@@ -746,7 +746,7 @@ export const TOPICS: Topic[] = [
           "A meeting's minutes, without the client summary, to one project, when you click Send.",
           "Your day's work summary, after you cross out anything you'd rather keep.",
           "Never your recordings, transcripts, WhatsApp, email or what you do on this computer.",
-          "Nikxel also sends the sign-in check: your Google name and email, this computer's name and type, the Nikxel version and the time. Never anything you record, write or say.",
+          "Nikxel also sends the sign-in check: your Google account ID, name and email, a random ID for this copy of Nikxel, this computer's name and type, the Nikxel version and the time. Never anything you record, write or say.",
         ],
         tip: "Text is processed by the AI agent you chose, on your own account. Audio never leaves your computer.",
         shot: "priv-leave",

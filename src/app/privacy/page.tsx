@@ -22,7 +22,7 @@ export default function Privacy() {
         <li><b>Most of your data lives on your computer.</b> Recordings, transcripts, minutes, day logs and settings are plain files on your machine.</li>
         <li><b>Audio never leaves your computer.</b> It is transcribed locally and the recording is deleted after processing.</li>
         <li><b>Text is processed by the AI agent you choose.</b> Nikxel does not run its own AI. It sends text (such as transcripts, chats, emails, files and ERP pages) to the AI command-line tool you install and sign in to (Claude Code, Codex, OpenCode or Antigravity), and that provider processes it under your own account and their terms.</li>
-        <li><b>Our servers only hold what you share with a team, your sign-up details, and a sign-in record.</b> The record is who you are and which computer, never anything you record, write or say.</li>
+        <li><b>Our servers only hold what you share with a team, your sign-up details, and a sign-in record.</b> The record is who you are (your Google account ID, name and email) and which copy of Nikxel runs on which computer, never anything you record, write or say.</li>
         <li><b>No ads, no analytics, no selling data.</b> Apart from services you connect and teams you join, the only regular contact with our servers is the sign-in check (about once an hour while it runs, every minute while it waits for approval) described in &ldquo;Signing in to Nikxel&rdquo; below.</li>
       </ul>
 
@@ -125,9 +125,10 @@ export default function Privacy() {
       <h2>7. Signing in to Nikxel</h2>
       <p>
         Nikxel asks you to sign in with Google before it starts. When you do, and about once an hour while it runs
-        (every minute while it waits for approval), it sends our server your Google name and email, this
-        computer&apos;s name and type, the Nikxel version, and the time. We use this only to decide whether your copy
-        may run and to see who uses Nikxel. Nothing you record, write or say is sent.
+        (every minute while it waits for approval), it sends our server your Google account ID, name and email, a
+        random ID for this copy of Nikxel, this computer&apos;s name and type, the Nikxel version, and the time. We
+        use this only to decide whether your copy may run and to see who uses Nikxel. When you ask for access, our
+        team gets a message with your name and email. Nothing you record, write or say is sent.
       </p>
 
       <h2>8. Who processes data for us</h2>
@@ -135,7 +136,7 @@ export default function Privacy() {
         <li><b>Amazon Web Services</b>: hosts our database.</li>
         <li><b>Vercel</b>: hosts the admin dashboard.</li>
         <li><b>Google</b>: email delivery, Google sign-in, and Gemini for custom avatars.</li>
-        <li><b>Slack or Discord</b>: internal sign-up notifications.</li>
+        <li><b>Slack or Discord</b>: internal sign-up and access-request notifications.</li>
       </ul>
       <p>We don&apos;t sell or rent personal data, and we don&apos;t share it for advertising.</p>
 

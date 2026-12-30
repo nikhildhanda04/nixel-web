@@ -16,14 +16,16 @@ const ERRORS: Record<string, string> = {
   email: "That doesn’t look like an email address. Try again?",
   link: "That link has expired or was already used. Enter your email again for a fresh one.",
   google: "Google sign-in didn’t finish. Try again, or use your email.",
-  mail: "We couldn’t send the mail just now. Try again in a minute.",
+  // Shown above the download buttons (the person is signed up; only the mail failed), so it says they don't need it.
+  mail: "We couldn’t send you the mail just now. You don’t need it to get Nikxel: the downloads are below.",
 };
 
 /**
  * "Sign up and download". The form posts straight to nikxel-api, which mails a confirm note (Google
  * skips it) and sends the browser back here with what happened:
  * ?sent=1&email=… · ?verified=1&email=… · ?unsubscribed=1 · ?error=email|link|google|mail
- * Both ?sent and ?verified are "signed up": the card is the two download buttons, nothing waits on a mail.
+ * ?sent, ?verified and ?error=mail are all "signed up": the card is the two download buttons, nothing waits on a mail
+ * (with ?error=mail the person is signed up and only the mail failed, so the notice sits above the buttons).
  */
 // The query string is per request, so the card renders inside Suspense and the rest prerenders.
 export default function Signup({ searchParams }: PageProps<"/signup">) {
@@ -48,10 +50,11 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
 
   const verified = !!one("verified");
   const sent = !verified && !!one("sent");
-  const unsubscribed = !verified && !sent && !!one("unsubscribed");
+  const signedUp = verified || sent || one("error") === "mail"; // a mail that failed doesn't take the downloads away
+  const unsubscribed = !signedUp && !!one("unsubscribed");
 
   let mood: Mood = "idle", title, body;
-  if (verified || sent) {
+  if (signedUp) {
     mood = "done";
     title = <>Download Nikxel.</>;
   } else if (unsubscribed) {
@@ -77,14 +80,14 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
         </p>
       )}
 
-      {(verified || sent) && <Downloads />}
+      {signedUp && <Downloads />}
       {sent && email && (
         <p className="text-[13px] font-medium text-muted [overflow-wrap:anywhere]">
           We&apos;ve also sent a note to <b className="text-ink">{email}</b> to confirm it&apos;s you.
         </p>
       )}
 
-      {!(verified || sent || unsubscribed) && (
+      {!(signedUp || unsubscribed) && (
         <>
           <form action={`${API}/api/signup`} method="post" className="grid w-full gap-3">
             <label htmlFor="email" className="sr-only">Email</label>
