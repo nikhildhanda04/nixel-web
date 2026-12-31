@@ -9,7 +9,7 @@ const LINKS = [
   // { href: "/setup", label: "Setup" }, // Setup page is off until the exe/dmg download flow replaces it (old page kept in src/app/_setup).
 ];
 
-/** A plain bar on the page's ground: wordmark, four links, the two actions. */
+/** A plain bar on the page's ground: wordmark, four links, Sign in, Download and Book a demo. */
 export function Nav({ active }: { active?: string }) {
   return (
     <header className="site-nav">
@@ -27,8 +27,11 @@ export function Nav({ active }: { active?: string }) {
           ))}
         </nav>
         <div className="site-nav-actions">
-          <Link href="/sign-in" className="btn-pill light">
+          <Link href="/sign-in" className="btn-pill light site-nav-signin">
             Sign in
+          </Link>
+          <Link href="/signup" className="btn-pill light">
+            Download
           </Link>
           <a href={DEMO} className="btn-pill dark">
             Book a demo

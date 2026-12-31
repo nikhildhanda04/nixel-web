@@ -3,25 +3,29 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Downloads } from "@/components/Downloads";
 import { Sprite, type Mood } from "@/components/Sprite";
 import { API } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Sign up · Nikxel",
-  description: "Sign up with your email or Google and we'll mail you Nikxel for Mac and Windows.",
+  title: "Sign up and download · Nikxel",
+  description: "Sign up with your email or Google and download Nikxel for Mac and Windows straight away.",
 };
 
 const ERRORS: Record<string, string> = {
   email: "That doesn’t look like an email address. Try again?",
   link: "That link has expired or was already used. Enter your email again for a fresh one.",
   google: "Google sign-in didn’t finish. Try again, or use your email.",
-  mail: "We couldn’t send the mail just now. Try again in a minute.",
+  // Shown above the download buttons (the person is signed up; only the mail failed), so it says they don't need it.
+  mail: "We couldn’t send you the mail just now. You don’t need it to get Nikxel: the downloads are below.",
 };
 
 /**
- * "Sign up to use". The form posts straight to nikxel-api, which mails a verify link (or, with
- * Google, the downloads right away) and sends the browser back here with what happened:
- * ?sent=1&email=… · ?verified=1 · ?unsubscribed=1 · ?error=email|link|google|mail
+ * "Sign up and download". The form posts straight to nikxel-api, which mails a confirm note (Google
+ * skips it) and sends the browser back here with what happened:
+ * ?sent=1&email=… · ?verified=1&email=… · ?unsubscribed=1 · ?error=email|link|google|mail
+ * ?sent, ?verified and ?error=mail are all "signed up": the card is the two download buttons, nothing waits on a mail
+ * (with ?error=mail the person is signed up and only the mail failed, so the notice sits above the buttons).
  */
 // The query string is per request, so the card renders inside Suspense and the rest prerenders.
 export default function Signup({ searchParams }: PageProps<"/signup">) {
@@ -44,22 +48,22 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
   const email = one("email");
   const error = ERRORS[one("error")];
 
+  const verified = !!one("verified");
+  const sent = !verified && !!one("sent");
+  const signedUp = verified || sent || one("error") === "mail"; // a mail that failed doesn't take the downloads away
+  const unsubscribed = !signedUp && !!one("unsubscribed");
+
   let mood: Mood = "idle", title, body;
-  if (one("verified")) {
+  if (signedUp) {
     mood = "done";
-    title = <>You&apos;re in!</>;
-    body = <>We&apos;ve mailed the download links for Mac and Windows{email ? <> to <b className="text-ink">{email}</b></> : null}. Open it on your computer and pick yours.</>;
-  } else if (one("sent")) {
-    mood = "alert";
-    title = <>Check your inbox.</>;
-    body = <>We&apos;ve sent a mail to <b className="text-ink">{email || "you"}</b>. Tap <b className="text-ink">Confirm my email</b> in it and the download links follow straight away. Nothing there? Check spam, or send it again below.</>;
-  } else if (one("unsubscribed")) {
+    title = <>Download Nikxel.</>;
+  } else if (unsubscribed) {
     title = <>You&apos;re unsubscribed.</>;
     body = <>No more mail from us. Your download links still work.</>;
   } else {
     mood = "petted";
     title = <>Sign up to use Nikxel.</>;
-    body = <>Enter your email and we&apos;ll send you Nikxel for Mac and Windows.</>;
+    body = <>Enter your email and download Nikxel for Mac and Windows right away.</>;
   }
 
   return (
@@ -68,7 +72,7 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
         <Sprite mood={mood} size={128} />
       </div>
       <h1 className="display text-[clamp(34px,5vw,52px)]">{title}</h1>
-      <p className="text-[17px] font-medium leading-relaxed text-muted">{body}</p>
+      {body && <p className="text-[17px] font-medium leading-relaxed text-muted">{body}</p>}
 
       {error && (
         <p role="alert" className="w-full rounded-2xl bg-peach px-4 py-3 text-[15px] font-semibold text-ink">
@@ -76,7 +80,14 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
         </p>
       )}
 
-      {!one("verified") && !one("unsubscribed") && (
+      {signedUp && <Downloads />}
+      {sent && email && (
+        <p className="text-[13px] font-medium text-muted [overflow-wrap:anywhere]">
+          We&apos;ve also sent a note to <b className="text-ink">{email}</b> to confirm it&apos;s you.
+        </p>
+      )}
+
+      {!(signedUp || unsubscribed) && (
         <>
           <form action={`${API}/api/signup`} method="post" className="grid w-full gap-3">
             <label htmlFor="email" className="sr-only">Email</label>
@@ -91,7 +102,7 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
               className="w-full rounded-full bg-paper px-5 py-3.5 text-[16px] font-medium text-ink shadow-[inset_0_0_0_1.5px_var(--line)] outline-none focus:shadow-[inset_0_0_0_2px_var(--pink-deep)]"
             />
             <button type="submit" className="pill dark justify-center">
-              {one("sent") ? "Send it again" : "Email me the download"}
+              Sign up and download
             </button>
           </form>
           <div className="flex w-full items-center gap-3 text-[13px] font-semibold text-muted">
@@ -112,7 +123,7 @@ async function Card({ searchParams }: Pick<PageProps<"/signup">, "searchParams">
         </>
       )}
 
-      {(one("verified") || one("unsubscribed")) && (
+      {(verified || unsubscribed) && (
         <Link href="/" className="pill">
           ← Back to Nikxel
         </Link>

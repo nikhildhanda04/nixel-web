@@ -38,8 +38,8 @@ export function Hero() {
           <a href={DEMO} className="btn-pill dark big">
             Book a demo
           </a>
-          <Link href="/sign-in" className="btn-pill light big">
-            Sign up
+          <Link href="/signup" className="btn-pill light big">
+            Download
           </Link>
         </div>
       </div>
